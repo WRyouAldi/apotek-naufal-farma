@@ -18,3 +18,6 @@ Open `index.html` in a browser. Keep `assets/pharmacy-hero.webp` in the relative
 - The dashboard CTA currently points to a placeholder section on this preview page.
 - The hamburger button currently demonstrates open/close icon state only; it is not connected to application navigation.
 - The displayed `1.250+` product count is illustrative and should be connected to actual data before production.
+
+
+Deployment: GitHub Pages is configured to auto-enable through the repository Actions workflow (`enablement: true`).
