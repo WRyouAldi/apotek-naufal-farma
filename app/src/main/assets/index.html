@@ -364,7 +364,8 @@ try{const r=JSON.parse(Android.recordOutflow(JSON.stringify({productId:selected.
 function history(){try{const a=JSON.parse(Android.listOutflows(30));$('outHistory').innerHTML=a.map(x=>'<div style="padding:9px 0;border-bottom:1px solid #eee"><b>'+esc(x.name)+'</b><div>'+esc(x.reason)+' • '+x.qty+' '+esc(x.unit)+' × '+rp(x.purchasePrice)+'</div><b>'+rp(x.total)+'</b> <small>'+esc(x.date)+'</small>'+(x.note?'<div>'+esc(x.note)+'</div>':'')+'</div>').join('')||'Belum ada barang keluar.';}catch(e){$('outHistory').textContent='Riwayat belum dapat dimuat.';}}
 $('outRefresh').addEventListener('click',history);history();})();
 </script>
-\n<section id="laporanSection" style="margin-top:20px;padding:16px;border:1px solid #ddd;border-radius:12px;background:#fff;">
+
+<section id="laporanSection" style="margin-top:20px;padding:16px;border:1px solid #ddd;border-radius:12px;background:#fff;">
   <h3 style="margin:0 0 6px;font-size:17px;">📊 Laporan Harian</h3><div style="font-size:13px;margin-bottom:10px;">Pilih tanggal → laporan hanya menampilkan barang, harga, qty, dan total.</div>
   <div class="report-controls">
     <label>Tanggal:
