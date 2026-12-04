@@ -47,6 +47,7 @@
       <p>Kelola apotek dengan<br>lebih mudah.</p>
       <button class="nf-hero-cta" type="button"><span class="nf-cta-grid">▦</span><b>Explore Dashboard</b><span class="nf-cta-arrow">→</span></button>
     </div>
+    <div class="nf-hero-image" role="img" aria-label="Interior apotek Naufal Farma"></div>
     <div class="nf-hero-bottom">
       <div class="nf-hero-stats">
         <div><span class="nf-hero-pill">◒</span><strong data-hero-products>—</strong><small>Produk Obat</small></div>
