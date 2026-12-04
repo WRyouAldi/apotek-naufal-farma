@@ -184,11 +184,12 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun importProducts(json: String, mode: String): String = try { productDb.importProducts(JSONArray(json), mode) } catch (e: Exception) { JSONObject().put("ok", false).put("error", e.message ?: "Import gagal").toString() }
         @JavascriptInterface
-        @JavascriptInterface
         fun recordOutflow(json: String): String = try { productDb.recordOutflow(JSONObject(json)) } catch (e: Exception) { JSONObject().put("ok", false).put("error", e.message ?: "Gagal menyimpan barang keluar").toString() }
+
         @JavascriptInterface
         fun listOutflows(limit: Int): String = productDb.listOutflows(limit.coerceIn(1, 100))
 
+        @JavascriptInterface
         fun productCount(): Int = productDb.count()
 
         @JavascriptInterface
