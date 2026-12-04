@@ -340,7 +340,31 @@ document.getElementById("backupBtn").addEventListener("click",backupData);
 document.getElementById("restoreBtn").addEventListener("click",restoreData);
 renderResults(ITEMS.slice(0,30));renderCart();
 </script>
-<section id="laporanSection" style="margin-top:20px;padding:16px;border:1px solid #ddd;border-radius:12px;background:#fff;">
+<section id="barangKeluarSection" class="card" style="margin-top:16px;padding:15px">
+<h3 style="margin:0 0 5px">📤 Barang Keluar</h3><p class="small">Catat barang rusak, kedaluwarsa, pemakaian internal, atau keperluan lain. Harga otomatis memakai Harga Beli.</p>
+<input id="outSearch" type="search" placeholder="Cari nama / kode barang..." autocomplete="off"><div id="outSearchResults"></div><div id="outSelected" class="small" style="margin:8px 0">Pilih barang dari hasil pencarian.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="small">Jumlah keluar<input id="outQty" type="number" min="0.01" step="0.01" placeholder="Qty"></label><label class="small">Harga beli / unit<input id="outCost" readonly placeholder="Otomatis"></label></div>
+<label class="small">Alasan<select id="outReason" style="width:100%;padding:12px;border:1px solid #ccd8d3;border-radius:12px"><option>Rusak</option><option>Kedaluwarsa</option><option>Pemakaian internal</option><option>Keperluan lain</option></select></label>
+<label class="small">Catatan<input id="outNote" placeholder="Opsional"></label><div class="row"><span class="small">Total nilai keluar</span><b id="outTotal">Rp 0</b></div>
+<button id="outSave" type="button" style="width:100%;margin-top:10px">Simpan Barang Keluar</button><div id="outStatus" class="small" style="margin-top:8px"></div>
+<div class="row" style="margin-top:16px"><b>Riwayat Barang Keluar</b><button id="outRefresh" type="button">Muat ulang</button></div><div id="outHistory" class="small"></div></section>
+<script>
+(function(){const $=id=>document.getElementById(id);let selected=null,found=[];
+const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(s,ok=true){$('outStatus').textContent=s;$('outStatus').className='small '+(ok?'status-ok':'status-err');}
+function total(){$('outTotal').textContent=rp((Number($('outQty').value)||0)*(selected?Number(selected.purchasePrice||0):0));}
+function choose(x){selected=x;$('outSelected').innerHTML='<b>'+esc(x.name)+'</b><br>Stok: '+Number(x.stok||0).toLocaleString('id-ID')+' '+esc(x.satuan||'');$('outCost').value=rp(x.purchasePrice||0);$('outSearch').value=x.name;$('outSearchResults').innerHTML='';total();}
+$('outSearch').addEventListener('input',()=>{const q=$('outSearch').value.trim();if(!q){$('outSearchResults').innerHTML='';return;}try{found=JSON.parse(Android.searchProducts(q,25));}catch(e){found=[];}
+$('outSearchResults').innerHTML=found.map((x,i)=>'<button type="button" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:5px 0;background:#eff8f4;color:#17312b">'+esc(x.name)+'<small style="display:block">Stok '+x.stok+' • Harga beli '+rp(x.purchasePrice)+'</small></button>').join('')||'Barang tidak ditemukan.';});
+$('outSearchResults').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)choose(found[Number(b.dataset.i)]);});
+$('outQty').addEventListener('input',total);
+$('outSave').addEventListener('click',()=>{if(!selected)return status('Pilih barang terlebih dahulu.',false);const qty=Number($('outQty').value);if(!Number.isFinite(qty)||qty<=0)return status('Jumlah harus lebih dari 0.',false);
+try{const r=JSON.parse(Android.recordOutflow(JSON.stringify({productId:selected.id,qty,reason:$('outReason').value,note:$('outNote').value})));if(!r.ok)throw Error(r.error||'Gagal menyimpan');status('✓ Tersimpan. Stok tersisa '+r.stock+' • Nilai '+rp(r.total));selected=null;$('outSearch').value='';$('outQty').value='';$('outCost').value='';$('outNote').value='';$('outSelected').textContent='Pilih barang dari hasil pencarian.';total();history();}catch(e){status(e.message,false);}});
+function history(){try{const a=JSON.parse(Android.listOutflows(30));$('outHistory').innerHTML=a.map(x=>'<div style="padding:9px 0;border-bottom:1px solid #eee"><b>'+esc(x.name)+'</b><div>'+esc(x.reason)+' • '+x.qty+' '+esc(x.unit)+' × '+rp(x.purchasePrice)+'</div><b>'+rp(x.total)+'</b> <small>'+esc(x.date)+'</small>'+(x.note?'<div>'+esc(x.note)+'</div>':'')+'</div>').join('')||'Belum ada barang keluar.';}catch(e){$('outHistory').textContent='Riwayat belum dapat dimuat.';}}
+$('outRefresh').addEventListener('click',history);history();})();
+</script>
+\n<section id="laporanSection" style="margin-top:20px;padding:16px;border:1px solid #ddd;border-radius:12px;background:#fff;">
   <h3 style="margin:0 0 6px;font-size:17px;">📊 Laporan Harian</h3><div style="font-size:13px;margin-bottom:10px;">Pilih tanggal → laporan hanya menampilkan barang, harga, qty, dan total.</div>
   <div class="report-controls">
     <label>Tanggal:
