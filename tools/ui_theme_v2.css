@@ -2500,3 +2500,73 @@ body.nf-home-active #nfHome{padding-bottom:78px!important}
  body.nf-home-active #bottomNavV15.nf-glass-nav{left:5px!important;right:5px!important}
  body.nf-home-active #bottomNavV15.nf-glass-nav button b{font-size:7px!important}
 }
+
+
+/* =========================================================
+   PRIMARY ACCENT OVERRIDE — MINT
+   Emerald remains the dark structural surface; Mint replaces
+   emerald as the interactive/highlight accent across the app.
+   ========================================================= */
+:root{
+ --nf-accent:#B9EFD4;
+ --nf-green:#B9EFD4;
+ --nf-green-2:#D9FFEA;
+ --nf-success:#B9EFD4;
+ --nf-success-bg:rgba(185,239,212,.16);
+ --nf-hero-accent:#B9EFD4;
+}
+/* Brand marks, prices, indicators and selected states */
+.stat-card em,.price,#laporanSection h3 small,
+#laporanSection .nf-kpi-sales b,#reportPreview .mobile-total b,
+.nf-page .nf-crud-price,.nf-page .bk-result-price,
+.nf-page .bk-total b,.nf-page .nf-kpi b,
+.nf-page .nf-status-success,.nf-page .status-ok{
+ color:var(--nf-mint)!important;
+}
+.stat-icon,#scanBarcode,
+.nf-page .nf-report-icon,
+#laporanSection .nf-report-icon,
+#laporanSection .nf-report-quick button{
+ background:var(--nf-mint)!important;
+ color:var(--nf-ink)!important;
+ border-color:rgba(217,255,234,.78)!important;
+}
+.nf-glass-nav button.active,
+#bottomNavV15.nf-glass-nav button.active{
+ background:linear-gradient(145deg,#D9FFEA,#B9EFD4)!important;
+ color:var(--nf-ink)!important;
+ border-color:rgba(255,255,255,.78)!important;
+}
+.nf-glass-nav button.active *,
+#bottomNavV15.nf-glass-nav button.active *{color:var(--nf-ink)!important}
+.nf-glass-nav button.primary,
+#laporanSection .nf-print{
+ background:linear-gradient(145deg,#D9FFEA,#B9EFD4)!important;
+ color:var(--nf-ink)!important;
+ box-shadow:0 8px 22px rgba(185,239,212,.20)!important;
+}
+.nf-glass-nav button.primary *,
+#laporanSection .nf-print *{color:var(--nf-ink)!important}
+.nf-page .nf-back,.nf-back{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+}
+.nf-page .nf-page-intro{border-left-color:var(--nf-mint)!important}
+.nf-page .nf-page-intro:before,
+.nf-page .search-card:before{color:var(--nf-mint)!important}
+.nf-page .nf-excel,
+#laporanSection .nf-excel{
+ background:rgba(185,239,212,.16)!important;
+ color:var(--nf-mint)!important;border-color:rgba(185,239,212,.32)!important;
+}
+.nf-page .nf-excel span,
+#laporanSection .nf-excel span{background:rgba(185,239,212,.18)!important}
+.nf-page button:not(.nf-del):not(.bk-remove):not([data-action="delete"]):focus-visible{
+ outline:2px solid var(--nf-mint)!important;outline-offset:2px!important;
+}
+/* Mint action cards keep dark ink for strong contrast */
+body.nf-home-active #nfHome .quick-btn{
+ border-color:rgba(185,239,212,.42)!important;
+}
+body.nf-home-active #nfHome .quick-btn>span{
+ background:rgba(185,239,212,.20)!important;color:var(--nf-mint)!important;
+}
