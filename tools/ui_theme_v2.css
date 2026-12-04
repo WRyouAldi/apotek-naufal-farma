@@ -3015,3 +3015,14 @@ body.nf-home-active{
   radial-gradient(ellipse at 8% 0%,#F0FFF7 0%,rgba(240,255,247,.72) 20%,transparent 48%),
   linear-gradient(155deg,#D9FFEA 0%,#B9EFD4 48%,#75D9AE 100%)!important;
 }
+
+
+/* SOFT MINT BACKGROUND — reduce saturation and luminance contrast */
+html,body{
+ background:#E6F5ED!important;
+}
+body.nf-home-active{
+ background:
+  radial-gradient(ellipse at 14% 4%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.18) 34%,transparent 62%),
+  linear-gradient(155deg,#EAF8F1 0%,#E2F4EA 46%,#D7EFE2 100%)!important;
+}
