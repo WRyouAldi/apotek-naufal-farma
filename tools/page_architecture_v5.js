@@ -109,8 +109,7 @@
       '<button type="button" data-page="home"><span>⌂</span><b>Beranda</b></button>'+
       '<button type="button" data-page="price"><span>⌕</span><b>Harga</b></button>'+
       '<button type="button" data-page="transaction"><span>▣</span><b>Transaksi</b></button>'+
-      '<button type="button" data-page="items"><span>▤</span><b>Daftar Item</b></button>'+
-      '<button type="button" data-page="sync"><span>↻</span><b>Sync Data</b></button>'+
+      '<button type="button" data-page="out"><span>↗</span><b>Barang Keluar</b></button>'+
       '<button type="button" data-page="report"><span>▥</span><b>Laporan</b></button>';
     nodes.bottom.classList.add('nf-glass-nav');
     nodes.bottom.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>window.nfGo(b.dataset.page)));

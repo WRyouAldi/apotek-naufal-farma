@@ -185,6 +185,9 @@ class MainActivity : Activity() {
         fun importProducts(json: String, mode: String): String = try { productDb.importProducts(JSONArray(json), mode) } catch (e: Exception) { JSONObject().put("ok", false).put("error", e.message ?: "Import gagal").toString() }
         @JavascriptInterface
         fun recordOutflow(json: String): String = try { productDb.recordOutflow(JSONObject(json)) } catch (e: Exception) { JSONObject().put("ok", false).put("error", e.message ?: "Gagal menyimpan barang keluar").toString() }
+        
+        @JavascriptInterface
+        fun recordSale(json: String): String = try { productDb.recordSale(JSONObject(json)) } catch (e: Exception) { JSONObject().put("ok", false).put("error", e.message ?: "Gagal menyimpan transaksi").toString() }
 
         @JavascriptInterface
         fun listOutflows(limit: Int): String = productDb.listOutflows(limit.coerceIn(1, 100))
@@ -315,7 +318,7 @@ class MainActivity : Activity() {
         private fun toast(message: String) = runOnUiThread { Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show() }
     }
 
-    class ProductDb(context: android.content.Context) : SQLiteOpenHelper(context, "naufal_products.db", null, 3) {
+    class ProductDb(context: android.content.Context) : SQLiteOpenHelper(context, "naufal_products.db", null, 4) {
         override fun onConfigure(db: SQLiteDatabase) {
             super.onConfigure(db)
             db.setForeignKeyConstraintsEnabled(true)
@@ -333,6 +336,8 @@ class MainActivity : Activity() {
             db.execSQL("CREATE TABLE IF NOT EXISTS product_prices (id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, unit TEXT, level INTEGER DEFAULT 1, quantity_until REAL DEFAULT 0, percentage REAL DEFAULT 0, price INTEGER DEFAULT 0, updated_at INTEGER, UNIQUE(product_id, unit, level, quantity_until), FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE CASCADE)")
             db.execSQL("CREATE TABLE IF NOT EXISTS stock (id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, office TEXT DEFAULT 'default', quantity REAL DEFAULT 0, updated_at INTEGER, UNIQUE(product_id, office), FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE CASCADE)")
             db.execSQL("CREATE TABLE IF NOT EXISTS stock_outflows (id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, product_name TEXT NOT NULL, code TEXT, qty REAL NOT NULL, purchase_price INTEGER NOT NULL, total INTEGER NOT NULL, reason TEXT, note TEXT, created_at INTEGER NOT NULL)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS sales_transactions (id INTEGER PRIMARY KEY AUTOINCREMENT, total INTEGER NOT NULL, cash INTEGER NOT NULL, change_amount INTEGER NOT NULL, created_at INTEGER NOT NULL)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS sales_items (id INTEGER PRIMARY KEY AUTOINCREMENT, transaction_id INTEGER NOT NULL, product_id INTEGER NOT NULL, code TEXT, product_name TEXT NOT NULL, price INTEGER NOT NULL, qty REAL NOT NULL, FOREIGN KEY(transaction_id) REFERENCES sales_transactions(id) ON DELETE CASCADE)")
             db.execSQL("CREATE INDEX IF NOT EXISTS idx_outflows_created ON stock_outflows(created_at)")
             db.execSQL("CREATE TABLE IF NOT EXISTS db_meta (key TEXT PRIMARY KEY, value TEXT)")
             db.execSQL("CREATE INDEX IF NOT EXISTS idx_products_code ON products(code)")
@@ -508,6 +513,84 @@ class MainActivity : Activity() {
                 return JSONObject().put("ok",true).put("stock",remaining).put("total",value).toString()
             } finally { db.endTransaction() }
         }
+        fun recordSale(o: JSONObject): String {
+            val items=o.optJSONArray("items") ?: return JSONObject().put("ok",false).put("error","Keranjang transaksi kosong.").toString()
+            if(items.length()==0) return JSONObject().put("ok",false).put("error","Keranjang transaksi kosong.").toString()
+            val db=writableDatabase
+            db.beginTransaction()
+            try {
+                val now=System.currentTimeMillis()
+                val resolved=JSONArray()
+                var total=0L
+                for(i in 0 until items.length()) {
+                    val item=items.optJSONObject(i) ?: return JSONObject().put("ok",false).put("error","Data item tidak valid.").toString()
+                    val code=item.optString("code").trim()
+                    val barcode=item.optString("barcode").trim()
+                    val qty=item.optDouble("qty")
+                    if((code.isBlank() && barcode.isBlank()) || !qty.isFinite() || qty<=0.0)
+                        return JSONObject().put("ok",false).put("error","Kode barang dan jumlah harus valid.").toString()
+                    val product=db.rawQuery(
+                        "SELECT id,code,barcode,name,price,stok FROM products WHERE (code=? AND ?<>'') OR (barcode=? AND ?<>'') ORDER BY CASE WHEN code=? THEN 0 ELSE 1 END LIMIT 1",
+                        arrayOf(code,code,barcode,barcode,code)
+                    ).use { c ->
+                        if(!c.moveToFirst()) null else JSONObject()
+                            .put("id",c.getLong(0)).put("code",c.getString(1)?: "")
+                            .put("barcode",c.getString(2)?: "").put("name",c.getString(3)?: "")
+                            .put("price",c.getLong(4)).put("stock",c.getDouble(5))
+                    } ?: return JSONObject().put("ok",false).put("error","Produk tidak ditemukan: "+code).toString()
+                    val stock=product.getDouble("stock")
+                    if(qty>stock+0.0000001)
+                        return JSONObject().put("ok",false).put("error","Stok "+product.getString("name")+" tidak cukup. Tersedia: "+stock).toString()
+                    val price=product.getLong("price")
+                    if(price<=0L) return JSONObject().put("ok",false).put("error","Harga jual "+product.getString("name")+" belum diatur.").toString()
+                    val lineTotal=(qty*price).toLong()
+                    total+=lineTotal
+                    product.put("qty",qty).put("lineTotal",lineTotal)
+                    resolved.put(product)
+                }
+                val cash=o.optLong("cash",0L)
+                val change=cash-total
+                val txId=db.insertOrThrow("sales_transactions",null,ContentValues().apply {
+                    put("total",total);put("cash",cash);put("change_amount",change);put("created_at",now)
+                })
+                val savedItems=JSONArray()
+                for(i in 0 until resolved.length()) {
+                    val item=resolved.getJSONObject(i)
+                    val pid=item.getLong("id");val qty=item.getDouble("qty");val remaining=item.getDouble("stock")-qty
+                    db.update("products",ContentValues().apply{put("stok",remaining);put("updated_at",now)},"id=?",arrayOf(pid.toString()))
+                    db.execSQL("INSERT OR REPLACE INTO stock(product_id,office,quantity,updated_at) VALUES(?,?,?,?)",arrayOf(pid,"default",remaining,now))
+                    db.insertOrThrow("sales_items",null,ContentValues().apply {
+                        put("transaction_id",txId);put("product_id",pid);put("code",item.getString("code"))
+                        put("product_name",item.getString("name"));put("price",item.getLong("price"));put("qty",qty)
+                    })
+                    savedItems.put(JSONObject().put("code",item.getString("code")).put("name",item.getString("name"))
+                        .put("price",item.getLong("price")).put("qty",qty))
+                }
+                db.setTransactionSuccessful()
+                val date=java.text.SimpleDateFormat("dd/MM/yyyy HH:mm",java.util.Locale("id","ID")).format(java.util.Date(now))
+                val tx=JSONObject().put("id",txId).put("iso",java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",java.util.Locale.US).format(java.util.Date(now)))
+                    .put("date",date).put("items",savedItems).put("total",total).put("cash",cash).put("change",change)
+                return JSONObject().put("ok",true).put("transaction",tx).toString()
+            } finally { db.endTransaction() }
+        }
+
+        fun listSales(limit:Int):String {
+            val out=JSONArray()
+            readableDatabase.rawQuery("SELECT id,total,cash,change_amount,created_at FROM sales_transactions ORDER BY id DESC LIMIT ?",arrayOf(limit.coerceIn(1,500).toString())).use { c ->
+                while(c.moveToNext()) {
+                    val id=c.getLong(0);val items=JSONArray()
+                    readableDatabase.rawQuery("SELECT code,product_name,price,qty FROM sales_items WHERE transaction_id=? ORDER BY id",arrayOf(id.toString())).use { x ->
+                        while(x.moveToNext()) items.put(JSONObject().put("code",x.getString(0)?: "").put("name",x.getString(1)?: "")
+                            .put("price",x.getLong(2)).put("qty",x.getDouble(3)))
+                    }
+                    val date=java.text.SimpleDateFormat("dd/MM/yyyy HH:mm",java.util.Locale("id","ID")).format(java.util.Date(c.getLong(4)))
+                    out.put(JSONObject().put("id",id).put("date",date).put("items",items).put("total",c.getLong(1))
+                        .put("cash",c.getLong(2)).put("change",c.getLong(3)))
+                }
+            }
+            return out.toString()
+        }
+
         fun listOutflows(limit:Int):String {
             val out=JSONArray()
             readableDatabase.rawQuery("SELECT product_name,code,qty,purchase_price,total,reason,note,created_at,(SELECT satuan FROM products WHERE products.id=stock_outflows.product_id) FROM stock_outflows ORDER BY id DESC LIMIT ?",arrayOf(limit.toString())).use { c ->

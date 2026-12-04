@@ -251,18 +251,23 @@ function saveTransaction(){
   const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
   const cash=Number(document.getElementById("cash").value||0);
   if(cash>0 && cash<total){alert("Uang dibayar masih kurang. Transaksi tetap bisa disimpan jika belum menerima pembayaran.");}
-  const tx={
-    id:Date.now(),
-    iso:new Date().toISOString(),
-    date:new Date().toLocaleString("id-ID"),
-    items:cart.map(x=>({code:x.code,name:x.name,price:x.price,qty:x.qty})),
-    total,cash,change:cash-total
-  };
+  const salePayload={cash:cash,items:cart.map(x=>({code:x.code,barcode:x.barcode||"",qty:x.qty}))};
+  let tx;
+  try{
+    if(!(window.Android&&typeof Android.recordSale==="function"))throw new Error("Database transaksi Android tidak tersedia. Transaksi tidak disimpan agar stok tidak berbeda.");
+    const result=JSON.parse(Android.recordSale(JSON.stringify(salePayload)));
+    if(!result.ok)throw new Error(result.error||"Transaksi gagal disimpan.");
+    tx=result.transaction;
+  }catch(e){
+    document.getElementById("saveStatus").className="small status-err";
+    document.getElementById("saveStatus").textContent="✕ "+e.message;
+    alert(e.message);return;
+  }
   const history=getHistory();
   history.unshift(tx);
   localStorage.setItem("naufal_farma_transactions",JSON.stringify(history));
   document.getElementById("saveStatus").className="small status-ok";
-  document.getElementById("saveStatus").textContent="✓ Transaksi berhasil disimpan.";
+  document.getElementById("saveStatus").textContent="✓ Transaksi tersimpan di SQLite dan stok telah diperbarui.";
   cart=[];document.getElementById("cash").value="";renderCart();
   showHistory();
 }
