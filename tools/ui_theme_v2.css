@@ -1027,3 +1027,39 @@ button.secondary,.btn-secondary{
 @media(prefers-reduced-motion:reduce){
   #bottomNavV15.nf-glass-nav button,.nf-glass-nav button{transition:none!important}
 }
+
+/* Reference-matched cinematic welcome screen for the Android WebView */
+body.nf-hero-active{padding:0!important;background:#08251d!important;overflow:hidden!important}
+body.nf-hero-active>header{display:none!important}
+body.nf-hero-active>.wrap{display:none!important}
+body.nf-hero-active .nf-glass-nav{display:none!important}
+.nf-hero-page{position:relative;isolation:isolate;width:100%;min-height:100vh;min-height:100svh;min-height:100dvh;display:none;flex-direction:column;overflow:hidden;padding:max(22px,env(safe-area-inset-top)) clamp(17px,5.8vw,76px) max(26px,env(safe-area-inset-bottom));background:#08251d;color:#f8fbf8}
+.nf-hero-page.nf-active{display:flex!important}
+.nf-hero-page:before{content:"";position:absolute;z-index:-2;inset:0;background:#0b2a21 url("pharmacy-hero.webp") center 46%/cover no-repeat}
+.nf-hero-page:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,28,21,.94),rgba(3,28,21,.72) 39%,rgba(3,28,21,.12)),linear-gradient(0deg,rgba(3,28,21,.57),transparent 38%,rgba(3,28,21,.18))}
+.nf-hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nf-hero-brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-size:clamp(16px,4vw,25px);font-weight:800;letter-spacing:.045em}
+.nf-hero-mark{width:42px;height:42px;display:grid;place-items:center;color:#09291f;background:linear-gradient(145deg,#7be0ac,#2da86d);border-radius:11px 11px 17px 11px}
+.nf-hero-mark svg{width:30px;height:30px}
+.nf-hero-menu{width:50px;height:50px;display:grid;place-items:center;border:1px solid #ffffff61;border-radius:50%;color:white;background:#ffffff18;font-size:25px;line-height:1}
+.nf-hero-copy{width:min(100%,650px);margin-top:clamp(42px,8.2svh,86px)}
+.nf-hero-status{display:inline-flex;align-items:center;gap:11px;padding:10px 16px;border:1px solid #ffffff48;border-radius:999px;background:#ffffff20;backdrop-filter:blur(14px);font-size:13px}
+.nf-hero-status i{width:9px;height:9px;border-radius:50%;background:#8ce6b6;box-shadow:0 0 14px #8ce6b6bf}
+.nf-hero-copy h1{margin:25px 0 0;max-width:620px;font:400 clamp(49px,12.6vw,86px)/.91 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+.nf-hero-copy h1 em{display:block;margin-top:.1em;color:#a9e8c9;font-weight:400}
+.nf-hero-copy p{max-width:300px;margin:25px 0 0;padding-left:17px;border-left:4px solid #a9e8c9;color:#ffffffe8;font-size:clamp(16px,4.3vw,22px);line-height:1.45}
+.nf-hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;margin-top:27px;padding:0 22px;border:0;border-radius:999px;background:#c8f2df;color:#103a2b;font-size:14px;font-weight:800;box-shadow:0 14px 38px #0004}
+.nf-cta-grid{font-size:22px}.nf-cta-arrow{font-size:21px;margin-left:4px}
+.nf-hero-bottom{width:100%;margin-top:auto;padding-top:clamp(30px,6svh,60px)}
+.nf-hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #ffffff4a;border-radius:21px;background:#ffffff25;backdrop-filter:blur(18px);overflow:hidden}
+.nf-hero-stats>div{min-width:0;min-height:104px;padding:12px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;color:#fffffff0}
+.nf-hero-stats>div+div{border-left:1px solid #ffffff5c}
+.nf-hero-stats span{font-size:27px;line-height:1.1}.nf-hero-stats strong{font-size:clamp(11px,3.3vw,16px);line-height:1.15}.nf-hero-stats small{font-size:11px;line-height:1.2}
+.nf-hero-scroll{display:flex;flex-direction:column;align-items:center;gap:8px;margin:22px auto 0;border:0;background:transparent;color:#ffffffdf}
+.nf-hero-scroll span{width:29px;height:47px;display:grid;place-items:center;border:2px solid #ffffffd9;border-radius:999px;font-size:20px}
+.nf-hero-scroll small{font-size:9px;letter-spacing:.34em}
+.nf-hero-drawer{position:absolute;z-index:5;top:82px;right:17px;width:min(230px,calc(100% - 34px));padding:9px;border:1px solid #ffffff55;border-radius:18px;background:rgba(4,34,25,.88);backdrop-filter:blur(18px);box-shadow:0 16px 40px #0005}
+.nf-hero-drawer[hidden]{display:none!important}.nf-hero-drawer button{width:100%;padding:12px 13px;text-align:left;background:transparent;color:#fff;border:0;border-radius:10px;font-size:13px}.nf-hero-drawer button:active{background:#ffffff24}
+@media(max-width:380px){.nf-hero-page{padding-left:16px;padding-right:16px}.nf-hero-copy{margin-top:36px}.nf-hero-copy h1{font-size:clamp(46px,12.4vw,54px)}.nf-hero-copy p{margin-top:18px;font-size:15px}.nf-hero-cta{margin-top:21px;min-height:52px;font-size:13px}.nf-hero-bottom{padding-top:25px}.nf-hero-stats>div{min-height:92px}.nf-hero-stats small{font-size:10px}.nf-hero-scroll{margin-top:16px}}
+@media(max-height:740px){.nf-hero-copy{margin-top:30px}.nf-hero-copy h1{font-size:clamp(45px,10.5vw,66px)}.nf-hero-copy p{margin-top:16px}.nf-hero-cta{margin-top:18px;min-height:50px}.nf-hero-bottom{padding-top:22px}.nf-hero-stats>div{min-height:84px}.nf-hero-scroll{margin-top:14px}.nf-hero-scroll span{height:38px}}
+@media(prefers-reduced-motion:reduce){.nf-hero-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

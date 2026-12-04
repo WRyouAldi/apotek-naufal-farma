@@ -30,6 +30,47 @@
     return p;
   };
 
+  // Cinematic first-screen hero. All application pages remain intact behind the CTA.
+  const hero=document.createElement('section');
+  hero.id='nfHero'; hero.className='nf-hero-page';
+  hero.innerHTML=`
+    <div class="nf-hero-top">
+      <a class="nf-hero-brand" href="#nfHero" aria-label="Naufal Farma beranda">
+        <span class="nf-hero-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 2h8v10h10v8H20v10h-8V20H2v-8h10V2Z" fill="currentColor"/><path d="M15 19c3-7 8-10 13-11-1 7-5 13-13 15-3 1-6 0-7-2 2 0 5-1 7-2Z" fill="#D7F7E5"/></svg></span>
+        <span>NAUFAL FARMA</span>
+      </a>
+      <button class="nf-hero-menu" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+    <div class="nf-hero-copy">
+      <div class="nf-hero-status"><span>⌁</span><span>Offline System</span><i></i></div>
+      <h1>Your<br>Pharmacy,<em>Simplified.</em></h1>
+      <p>Kelola apotek dengan<br>lebih mudah.</p>
+      <button class="nf-hero-cta" type="button"><span class="nf-cta-grid">▦</span><b>Explore Dashboard</b><span class="nf-cta-arrow">→</span></button>
+    </div>
+    <div class="nf-hero-bottom">
+      <div class="nf-hero-stats">
+        <div><span class="nf-hero-pill">◒</span><strong data-hero-products>—</strong><small>Produk Obat</small></div>
+        <div><span class="nf-hero-chart">↗</span><strong>Transaksi Cepat</strong><small>Kasir praktis</small></div>
+        <div><span class="nf-hero-shield">♢</span><strong>Stok Akurat</strong><small>Database offline</small></div>
+      </div>
+      <button class="nf-hero-scroll" type="button"><span>↓</span><small>SCROLL TO EXPLORE</small></button>
+    </div>
+    <div class="nf-hero-drawer" hidden>
+      <button data-hero-page="home">Dashboard</button><button data-hero-page="price">Cek Harga</button>
+      <button data-hero-page="transaction">Transaksi</button><button data-hero-page="out">Barang Keluar</button>
+      <button data-hero-page="items">Daftar Item</button><button data-hero-page="report">Laporan</button>
+    </div>`;
+  document.body.insertBefore(hero,wrap);
+  hero.querySelector('.nf-hero-cta').onclick=()=>window.nfGo('home');
+  hero.querySelector('.nf-hero-scroll').onclick=()=>window.nfGo('home');
+  const menuButton=hero.querySelector('.nf-hero-menu'),drawer=hero.querySelector('.nf-hero-drawer');
+  menuButton.onclick=()=>{const open=drawer.hidden;drawer.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';};
+  drawer.querySelectorAll('[data-hero-page]').forEach(b=>b.onclick=()=>{drawer.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';window.nfGo(b.dataset.heroPage);});
+  try{
+    const count=window.Android&&typeof window.Android.productCount==='function'?Number(window.Android.productCount()):0;
+    hero.querySelector('[data-hero-products]').textContent=count>0?count.toLocaleString('id-ID')+'+':'Database Offline';
+  }catch(e){hero.querySelector('[data-hero-products]').textContent='Database Offline';}
+
   const home=document.createElement('section'); home.id='nfHome'; home.className='nf-page';
   home.append(welcome,stats,quick);
   if(legacyStatus) home.appendChild(legacyStatus);
@@ -89,13 +130,14 @@
   setTimeout(relocate,100);
   setTimeout(relocate,500);
 
-  const map={home:'nfHome',price:'nfPrice',transaction:'nfTransaction',out:'nfOut',report:'nfReport',items:'nfItems',sync:'nfSync'};
+  const map={hero:'nfHero',home:'nfHome',price:'nfPrice',transaction:'nfTransaction',out:'nfOut',report:'nfReport',items:'nfItems',sync:'nfSync'};
   window.nfGo=function(page){
     if(!map[page])page='home';
     Object.entries(map).forEach(([key,id])=>{
       const el=document.getElementById(id);
       if(el)el.classList.toggle('nf-active',key===page);
     });
+    document.body.classList.toggle('nf-hero-active',page==='hero');
     if(nodes.bottom)nodes.bottom.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
     window.scrollTo({top:0,behavior:'smooth'});
     if(page==='price')setTimeout(()=>document.getElementById('q')?.focus(),120);
@@ -124,6 +166,6 @@
     b.onclick=null;
   });
 
-  window.nfGo('home');
+  window.nfGo('hero');
 })();
 })();
