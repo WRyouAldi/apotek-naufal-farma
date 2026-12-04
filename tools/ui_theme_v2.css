@@ -69,7 +69,6 @@
  --nf-motion-press:140ms;--nf-motion-popover:180ms;--nf-motion-drawer:220ms;
  --nf-app-bg:#062B22;
  --nf-app-shadow:0 14px 34px rgba(0,0,0,.20);
- --nf-danger:#FF7777;
 }
 
 
@@ -1758,3 +1757,284 @@ body:not(.nf-home-active) #barangKeluarSection .card{
 body:not(.nf-home-active) .nf-crud-host label,
 body:not(.nf-home-active) .nf-sync-host label,
 body:not(.nf-home-active) #barangKeluarSection label{color:var(--nf-muted)!important}
+
+
+/* =========================================================
+   NAUFAL FARMA — CLINICAL MINT ACCENT / 7-VIEW APPLICATION
+   Visual-only overrides. No feature logic or event handlers.
+   ========================================================= */
+
+/* Shared page chrome: Home/Hero, Price, Cashier, Outflow, Reports,
+   Inventory and Sync all share one mint accent language. */
+.nf-page-head .nf-back,
+.nf-page-head [data-back]{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+}
+.nf-page-head h2{color:var(--nf-white)!important}
+.nf-page-head p,.nf-page-intro{color:var(--nf-muted)!important}
+.nf-page-head,.nf-page-intro{
+ border-color:var(--nf-panel-line)!important;
+}
+
+/* 1 — Hero + Beranda */
+#nfHero .nf-hero-cta,
+#nfHero .nf-hero-menu,
+#nfHome .nf-home-tools button{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+ box-shadow:0 7px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+#nfHero .nf-hero-cta *,
+#nfHome .nf-home-tools button *{color:var(--nf-ink)!important}
+#nfHero .nf-hero-copy h1 em,
+#nfHero .nf-hero-status,
+#nfHero .nf-hero-stats strong{color:var(--nf-mint)!important}
+#nfHero .nf-hero-menu{width:38px!important;height:38px!important;border-radius:13px!important}
+#nfHome .stat-card,
+#nfHome .nf-more-link,
+#nfHome .quick-btn{
+ background:linear-gradient(145deg,var(--nf-forest-3),var(--nf-forest-2))!important;
+ border:1px solid var(--nf-panel-line)!important;color:var(--nf-white)!important;
+}
+#nfHome .stat-card .stat-icon,
+#nfHome .quick-btn>span{
+ background:rgba(185,239,212,.16)!important;color:var(--nf-mint)!important;
+ border:1px solid rgba(185,239,212,.22)!important;
+}
+#nfHome .quick-btn b{color:var(--nf-white)!important}
+#nfHome .quick-btn small,
+#nfHome .stat-card small{color:var(--nf-muted)!important}
+#nfHome .nf-glass-nav button.active{background:var(--nf-mint)!important;color:var(--nf-ink)!important}
+
+/* 2 — Cek Harga */
+#nfPrice #searchArea,
+#nfPrice .search-card,
+#nfPrice #results>.card{
+ background:var(--nf-forest-2)!important;color:var(--nf-white)!important;
+ border:1px solid var(--nf-panel-line)!important;
+ box-shadow:var(--nf-shadow-soft)!important;
+}
+#nfPrice .search input,
+#nfPrice #q{
+ color:var(--nf-white)!important;background:var(--nf-forest)!important;
+ border:1px solid rgba(185,239,212,.46)!important;
+}
+#nfPrice #q::placeholder{color:var(--nf-muted)!important;opacity:1!important}
+#nfPrice #scanBarcode,
+#nfPrice #results button{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+}
+#nfPrice #results .price{color:var(--nf-mint)!important}
+#nfPrice #results .code,
+#nfPrice #results .meta{color:var(--nf-muted)!important}
+
+/* 3 — Kasir / Transaksi */
+#nfTransaction .cart{
+ background:linear-gradient(145deg,var(--nf-forest-3),var(--nf-forest-2))!important;
+ color:var(--nf-white)!important;border:1px solid var(--nf-panel-line)!important;
+}
+#nfTransaction #cash{
+ color:var(--nf-white)!important;background:var(--nf-forest)!important;
+ border:1px solid rgba(185,239,212,.46)!important;
+}
+#nfTransaction #cash::placeholder{color:var(--nf-muted)!important}
+#nfTransaction #saveBtn,
+#nfTransaction .qty button{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+}
+#nfTransaction #clearBtn,
+#nfTransaction #historyBtn,
+#nfTransaction #backupBtn,
+#nfTransaction #restoreBtn{
+ background:var(--nf-panel)!important;color:var(--nf-white)!important;
+ border:1px solid var(--nf-panel-line)!important;
+}
+#nfTransaction .total,
+#nfTransaction .total span,
+#nfTransaction .change b{color:var(--nf-mint)!important}
+#nfTransaction .itemline{border-color:var(--nf-panel-line)!important}
+#nfTransaction .itemline .small{color:var(--nf-muted)!important}
+#nfTransaction #count{color:var(--nf-mint)!important}
+
+/* 4 — Barang Keluar */
+#nfOut #barangKeluarSection,
+#nfOut .card{
+ background:var(--nf-forest-2)!important;color:var(--nf-white)!important;
+ border:1px solid var(--nf-panel-line)!important;box-shadow:var(--nf-shadow-soft)!important;
+}
+#nfOut #barangKeluarSection h3,
+#nfOut #barangKeluarSection b{color:var(--nf-white)!important}
+#nfOut #barangKeluarSection p,
+#nfOut #barangKeluarSection .small,
+#nfOut #barangKeluarSection label{color:var(--nf-muted)!important}
+#nfOut #barangKeluarSection input,
+#nfOut #barangKeluarSection select,
+#nfOut #barangKeluarSection textarea,
+#nfOut #bkSearch,
+#nfOut #outSearch{
+ color:var(--nf-white)!important;background:var(--nf-forest)!important;
+ border:1px solid rgba(185,239,212,.46)!important;
+}
+#nfOut #barangKeluarSection input::placeholder{color:var(--nf-muted)!important}
+#nfOut #barangKeluarSection button,
+#nfOut #bkResults button,
+#nfOut #outSearchResults button,
+#nfOut .bk-actions .primary,
+#nfOut #outSave{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+}
+#nfOut .bk-result,
+#nfOut .bk-row,
+#nfOut .bk-history-card{border-color:var(--nf-panel-line)!important}
+#nfOut .bk-result-meta,
+#nfOut .bk-row-bottom,
+#nfOut .bk-hint{color:var(--nf-muted)!important}
+#nfOut .bk-result-price,
+#nfOut .bk-total b,
+#nfOut .bk-row-bottom b{color:var(--nf-mint)!important}
+#nfOut .bk-remove,
+#nfOut [data-r],
+#nfOut [data-action="delete"]{
+ background:var(--nf-danger)!important;color:var(--nf-ink)!important;
+ border:1px solid #FFAAA3!important;
+}
+#nfOut .bk-actions .print,
+#nfOut .bk-thermal button,
+#nfOut .bk-one-thermal,
+#nfOut #outRefresh{
+ background:var(--nf-panel)!important;color:var(--nf-white)!important;
+ border:1px solid var(--nf-panel-line)!important;
+}
+#nfOut .bk-actions .pdf,
+#nfOut .bk-one-pdf{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+}
+
+/* 5 — Daftar Item: list, import, editor modal */
+#nfItems .nf-crud-card,
+#nfItems .nf-crud-item,
+#nfItems .nf-crud-import,
+#nfItems .nf-crud-box{
+ background:var(--nf-forest-3)!important;color:var(--nf-white)!important;
+ border:1px solid var(--nf-panel-line)!important;box-shadow:var(--nf-shadow-soft)!important;
+}
+#nfItems .nf-crud-name,
+#nfItems .nf-crud-import-title,
+#nfItems .nf-crud-box h3,
+#nfItems .nf-crud-field label{color:var(--nf-white)!important}
+#nfItems .nf-crud-code,
+#nfItems .nf-crud-meta,
+#nfItems .nf-crud-count,
+#nfItems .nf-crud-import-sub,
+#nfItems .nf-crud-empty{color:var(--nf-muted)!important}
+#nfItems .nf-crud-price{color:var(--nf-mint)!important}
+#nfItems .nf-crud-top input,
+#nfItems .nf-crud-tools select,
+#nfItems .nf-crud-import-row select,
+#nfItems .nf-crud-field input,
+#nfCrudModal input,
+#nfCrudModal select{
+ color:var(--nf-white)!important;background:var(--nf-forest)!important;
+ border:1px solid rgba(185,239,212,.46)!important;
+}
+#nfItems .nf-crud-top input::placeholder,
+#nfCrudModal input::placeholder{color:var(--nf-muted)!important}
+#nfItems .nf-crud-add,
+#nfItems .nf-crud-import-btn,
+#nfItems .nf-crud-save,
+#nfCrudModal .nf-crud-save{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+}
+#nfItems .nf-edit{
+ background:rgba(185,239,212,.16)!important;color:var(--nf-mint)!important;
+ border:1px solid var(--nf-panel-line)!important;
+}
+#nfItems .nf-del{
+ background:var(--nf-danger-bg)!important;color:#FFAAA3!important;
+ border:1px solid rgba(255,119,119,.45)!important;
+}
+#nfCrudModal{
+ background:rgba(2,24,18,.78)!important;backdrop-filter:blur(10px)!important;
+}
+#nfCrudModal .nf-crud-box{background:var(--nf-forest-2)!important;color:var(--nf-white)!important}
+#nfCrudModal .nf-crud-cancel{
+ background:var(--nf-panel)!important;color:var(--nf-white)!important;
+ border:1px solid var(--nf-panel-line)!important;
+}
+
+/* 6 — Sinkronisasi */
+#nfSync #nfCloudCard,
+#nfSync .nf-sync-host .card{
+ background:linear-gradient(145deg,var(--nf-forest-3),var(--nf-forest-2))!important;
+ color:var(--nf-white)!important;border:1px solid var(--nf-panel-line)!important;
+ box-shadow:var(--nf-shadow-soft)!important;
+}
+#nfSync #nfCloudCard>div:first-child,
+#nfSync #nfCloudCard div{color:var(--nf-white)!important}
+#nfSync #nfCloudCard button,
+#nfSync #nfCloudSync,
+#nfSync .nf-sync-host button{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+}
+#nfSync #nfCloudStatus{color:var(--nf-muted)!important}
+#nfSync #nfCloudStatus[style*="rgb(8, 127, 99)"]{color:var(--nf-success)!important}
+#nfSync #nfCloudStatus[style*="rgb(178, 59, 59)"]{color:#FFAAA3!important}
+
+/* 7 — Laporan */
+#nfReport #laporanSection{
+ background:linear-gradient(145deg,var(--nf-forest-3),var(--nf-forest-2))!important;
+ color:var(--nf-white)!important;border:1px solid var(--nf-panel-line)!important;
+ box-shadow:var(--nf-shadow-soft)!important;
+}
+#nfReport #laporanSection h3,
+#nfReport #laporanSection h3 *{color:var(--nf-white)!important}
+#nfReport #laporanSection p,
+#nfReport .nf-date-label,
+#nfReport .nf-report-status{color:var(--nf-muted)!important}
+#nfReport #reportDate{
+ color:var(--nf-white)!important;background:var(--nf-forest)!important;
+ border:1px solid rgba(185,239,212,.46)!important;
+}
+#nfReport .nf-report-quick button,
+#nfReport .nf-excel,
+#nfReport .nf-print,
+#nfReport #downloadReport,
+#nfReport #printReport{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+}
+#nfReport .nf-kpi{
+ background:var(--nf-forest-3)!important;color:var(--nf-white)!important;
+ border:1px solid var(--nf-panel-line)!important;
+}
+#nfReport .nf-kpi span,
+#nfReport .nf-kpi small{color:var(--nf-muted)!important}
+#nfReport .nf-kpi b,
+#nfReport .nf-kpi-sales b{color:var(--nf-mint)!important}
+#nfReport #reportPreview .mobile-item{
+ background:var(--nf-forest-3)!important;color:var(--nf-white)!important;
+ border-color:var(--nf-panel-line)!important;
+}
+
+/* Shared focus, selected, disabled and accessibility states */
+.nf-page button:focus-visible,
+.nf-page input:focus-visible,
+.nf-page select:focus-visible,
+.nf-page textarea:focus-visible{
+ outline:2px solid var(--nf-mint)!important;outline-offset:2px!important;
+}
+.nf-page button:disabled{opacity:.52!important;filter:saturate(.55)!important}
+.nf-page ::selection{background:var(--nf-mint)!important;color:var(--nf-ink)!important}
+@media(prefers-reduced-transparency:reduce){
+ #nfItems .nf-crud-card,#nfItems .nf-crud-item,#nfItems .nf-crud-import,
+ #nfSync #nfCloudCard,#nfOut #barangKeluarSection,#nfReport #laporanSection{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+}
