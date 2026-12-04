@@ -60,9 +60,13 @@
       <button data-hero-page="transaction">Transaksi</button><button data-hero-page="out">Barang Keluar</button>
       <button data-hero-page="items">Daftar Item</button><button data-hero-page="report">Laporan</button>
     </div>`;
-  document.body.insertBefore(hero,wrap);
-  hero.querySelector('.nf-hero-cta').onclick=()=>window.nfGo('home');
-  hero.querySelector('.nf-hero-scroll').onclick=()=>window.nfGo('home');
+  // Hero is the opening section of the home page, not a separate route.
+  const revealDashboard=()=>{
+    const target=document.getElementById('nfDashboardStart');
+    if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  };
+  hero.querySelector('.nf-hero-cta').onclick=revealDashboard;
+  hero.querySelector('.nf-hero-scroll').onclick=revealDashboard;
   const menuButton=hero.querySelector('.nf-hero-menu'),drawer=hero.querySelector('.nf-hero-drawer');
   menuButton.onclick=()=>{const open=drawer.hidden;drawer.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';};
   drawer.querySelectorAll('[data-hero-page]').forEach(b=>b.onclick=()=>{drawer.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';window.nfGo(b.dataset.heroPage);});
@@ -74,7 +78,8 @@
   }catch(e){hero.querySelector('[data-hero-products]').textContent='Database Offline';}
 
   const home=document.createElement('section'); home.id='nfHome'; home.className='nf-page';
-  home.append(welcome,stats,quick);
+  welcome.id='nfDashboardStart';
+  home.append(hero,welcome,stats,quick);
   const outShortcut=document.createElement('button');
   outShortcut.type='button';outShortcut.className='quick-btn';outShortcut.innerHTML='<span>↗</span><b>Barang Keluar</b><small>Rusak, kedaluwarsa, internal</small>';
   outShortcut.addEventListener('click',()=>window.nfGo('out'));
@@ -135,14 +140,14 @@
   setTimeout(relocate,100);
   setTimeout(relocate,500);
 
-  const map={hero:'nfHero',home:'nfHome',price:'nfPrice',transaction:'nfTransaction',out:'nfOut',report:'nfReport',items:'nfItems',sync:'nfSync'};
+  const map={home:'nfHome',price:'nfPrice',transaction:'nfTransaction',out:'nfOut',report:'nfReport',items:'nfItems',sync:'nfSync'};
   window.nfGo=function(page){
     if(!map[page])page='home';
     Object.entries(map).forEach(([key,id])=>{
       const el=document.getElementById(id);
       if(el)el.classList.toggle('nf-active',key===page);
     });
-    document.body.classList.toggle('nf-hero-active',page==='hero');
+    document.body.classList.toggle('nf-home-active',page==='home');
     if(nodes.bottom)nodes.bottom.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
     window.scrollTo({top:0,behavior:'auto'});
     if(page==='price')setTimeout(()=>document.getElementById('q')?.focus(),0);
@@ -171,6 +176,6 @@
     b.onclick=null;
   });
 
-  window.nfGo('hero');
+  window.nfGo('home');
 })();
 })();
