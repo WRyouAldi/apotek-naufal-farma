@@ -2247,3 +2247,88 @@ body:after{width:180px;height:180px;bottom:13%;left:-95px;background:#2E9875}
   background:var(--nf-forest-2)!important;
  }
 }
+
+
+/* READABILITY GUARD — Android handset / glass surfaces */
+:root{
+ --nf-spatial-glass:rgba(11,73,57,.96);
+ --nf-spatial-glass-strong:rgba(6,43,34,.98);
+ --nf-spatial-blur:12px;
+}
+/* Keep text-bearing cards opaque enough that wallpaper/glow cannot wash out
+   product names, prices, stock values, report totals or form labels. */
+.nf-page-head,
+.nf-page-intro,
+.nf-page .card,
+.nf-page .search-card,
+.nf-page #laporanSection,
+.nf-page #barangKeluarSection,
+.nf-page .nf-crud-host .nf-crud-card,
+.nf-page .nf-crud-host .nf-crud-item,
+.nf-page .nf-crud-host .nf-crud-import,
+.nf-page .nf-sync-host .card,
+#nfHome .welcome-card,
+#nfHome .stats-grid>.stat-card,
+#nfHome .nf-more-link,
+#nfHome .quick-btn,
+#nfHero .nf-hero-copy,
+#nfHero .nf-hero-bottom{
+ background:linear-gradient(145deg,rgba(16,84,64,.96),rgba(6,43,34,.96))!important;
+ -webkit-backdrop-filter:blur(12px) saturate(115%)!important;
+ backdrop-filter:blur(12px) saturate(115%)!important;
+ color:var(--nf-white)!important;
+}
+/* Product and finance figures must not inherit translucent/low-contrast text. */
+.nf-page .nf-crud-name,
+.nf-page .nf-crud-price,
+.nf-page .nf-crud-meta,
+.nf-page .nf-crud-code,
+.nf-page .bk-result,
+.nf-page .bk-result-meta,
+.nf-page .bk-result-price,
+.nf-page .bk-row,
+.nf-page .bk-row-bottom,
+.nf-page .bk-total,
+.nf-page .nf-kpi,
+.nf-page .nf-kpi b,
+.nf-page .nf-kpi span,
+.nf-page #reportPreview,
+.nf-page #reportPreview td,
+.nf-page #reportPreview th{
+ text-shadow:none!important;
+}
+.nf-page .nf-crud-name,
+.nf-page .bk-result,
+.nf-page .bk-row,
+.nf-page .nf-kpi,
+.nf-page #reportPreview td{color:var(--nf-white)!important}
+.nf-page .nf-crud-price,
+.nf-page .bk-result-price,
+.nf-page .bk-total b,
+.nf-page .nf-kpi b{color:var(--nf-mint)!important}
+.nf-page .nf-crud-meta,
+.nf-page .nf-crud-code,
+.nf-page .bk-result-meta,
+.nf-page .bk-row-bottom,
+.nf-page .nf-kpi span{color:var(--nf-muted)!important}
+.nf-page button:not(.nf-back):not(.nf-del):not(.bk-remove):not([data-action="delete"]){
+ text-shadow:none!important;
+}
+.nf-page button:disabled{color:rgba(245,255,249,.72)!important;opacity:.72!important}
+.nf-page input::placeholder,
+.nf-page textarea::placeholder{color:#C4E0D2!important;opacity:1!important}
+/* Native table cells: dark solid rows preserve price/stock readability. */
+.nf-page table td{background:rgba(6,43,34,.96)!important;color:var(--nf-white)!important}
+.nf-page table th{background:rgba(185,239,212,.20)!important;color:var(--nf-mint-2)!important}
+.nf-page table tr:nth-child(even) td{background:rgba(11,73,57,.96)!important}
+/* On lower-end Android devices, keep blur decorative rather than essential. */
+@media(prefers-reduced-transparency:reduce){
+ .nf-page-head,.nf-page-intro,.nf-page .card,.nf-page .search-card,
+ .nf-page #laporanSection,.nf-page #barangKeluarSection,
+ .nf-page .nf-crud-host .nf-crud-card,.nf-page .nf-crud-host .nf-crud-item,
+ .nf-page .nf-crud-host .nf-crud-import,.nf-page .nf-sync-host .card,
+ #nfHome .welcome-card,#nfHome .stats-grid>.stat-card,#nfHome .nf-more-link,
+ #nfHome .quick-btn,#nfHero .nf-hero-copy,#nfHero .nf-hero-bottom{
+  background:#0B4939!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important
+ }
+}
