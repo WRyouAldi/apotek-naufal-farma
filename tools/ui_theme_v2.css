@@ -1623,3 +1623,6 @@ body.nf-home-active #nfHome .nf-more-link{background:linear-gradient(145deg,#104
 @media(prefers-reduced-motion:reduce){
  body.nf-home-active *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Hide the legacy footer note on compact home; database count is already shown in KPI/Hero */
+body.nf-home-active #nfHome>.small{display:none!important}
