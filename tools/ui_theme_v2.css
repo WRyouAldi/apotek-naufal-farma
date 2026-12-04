@@ -1412,3 +1412,45 @@ input::placeholder,textarea::placeholder{color:#c4e0d2!important;opacity:1!impor
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
  }
 }
+
+
+/* NF HOME MERGE V1 — Hero is the first section of the real home dashboard */
+body{overflow-x:hidden!important;overflow-y:auto!important}
+body.nf-home-active{padding:0 0 calc(132px + env(safe-area-inset-bottom))!important}
+body.nf-home-active>header{display:none!important}
+body.nf-home-active>.wrap{display:block!important;max-width:900px!important;padding:0 14px calc(132px + env(safe-area-inset-bottom))!important;margin:0 auto!important}
+body.nf-home-active #nfHome{display:flex!important;flex-direction:column!important;gap:0!important;min-height:0!important}
+body.nf-home-active #nfHero.nf-hero-page{
+ display:flex!important;position:relative!important;isolation:isolate;
+ width:calc(100% + 28px)!important;min-height: min(820px,100svh)!important;
+ min-height:min(820px,100dvh)!important;height:auto!important;
+ margin:0 -14px 20px!important;padding:max(22px,env(safe-area-inset-top)) 20px 30px!important;
+ overflow:hidden!important;border-radius:0 0 32px 32px!important;
+}
+body.nf-home-active #nfHero .nf-hero-copy{margin-top:clamp(36px,7svh,76px)!important}
+body.nf-home-active #nfHero .nf-hero-bottom{padding-top:clamp(26px,5svh,48px)!important}
+body.nf-home-active #nfHero .nf-hero-cta{cursor:pointer}
+body.nf-home-active #nfDashboardStart{scroll-margin-top:16px!important}
+body.nf-home-active #nfHome>.welcome-card{margin-top:0!important}
+body.nf-home-active .nf-glass-nav{display:grid!important}
+body.nf-home-active .nf-page:not(#nfHome){display:none!important}
+body:not(.nf-home-active) #nfHome{display:none!important}
+body:not(.nf-home-active)>header{display:block!important}
+body:not(.nf-home-active)>.wrap{padding-top:14px!important}
+body.nf-home-active #nfHero .nf-hero-drawer{
+ position:fixed!important;top:calc(16px + env(safe-area-inset-top))!important;
+ right:16px!important;max-height:calc(100dvh - 32px)!important;overflow:auto!important;
+}
+@media(max-width:430px){
+ body.nf-home-active>.wrap{padding-left:11px!important;padding-right:11px!important}
+ body.nf-home-active #nfHero.nf-hero-page{width:calc(100% + 22px)!important;margin-left:-11px!important;margin-right:-11px!important;padding-left:17px!important;padding-right:17px!important;min-height:min(760px,100dvh)!important}
+ body.nf-home-active #nfHero .nf-hero-copy h1{font-size:clamp(46px,12vw,68px)!important}
+ body.nf-home-active #nfHero .nf-hero-stats>div{min-height:82px!important}
+}
+@media(max-height:700px){
+ body.nf-home-active #nfHero.nf-hero-page{min-height:700px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.nf-home-active #nfHero *{animation:none!important;transition:none!important}
+ html:focus-within{scroll-behavior:auto!important}
+}
