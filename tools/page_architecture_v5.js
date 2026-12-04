@@ -77,7 +77,7 @@
 
   const home=document.createElement('section'); home.id='nfHome'; home.className='nf-page';
   welcome.id='nfDashboardStart';
-  home.append(hero,welcome,stats,quick);
+  home.append(stats,hero,welcome,quick);
   const outShortcut=document.createElement('button');
   outShortcut.type='button';outShortcut.className='quick-btn';outShortcut.innerHTML='<span>↗</span><b>Barang Keluar</b><small>Rusak, kedaluwarsa, internal</small>';
   outShortcut.addEventListener('click',()=>window.nfGo('out'));
