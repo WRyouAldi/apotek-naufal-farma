@@ -188,6 +188,9 @@ class MainActivity : Activity() {
         
         @JavascriptInterface
         fun recordSale(json: String): String = try { productDb.recordSale(JSONObject(json)) } catch (e: Exception) { JSONObject().put("ok", false).put("error", e.message ?: "Gagal menyimpan transaksi").toString() }
+        
+        @JavascriptInterface
+        fun listSales(limit: Int): String = productDb.listSales(limit.coerceIn(1, 500))
 
         @JavascriptInterface
         fun listOutflows(limit: Int): String = productDb.listOutflows(limit.coerceIn(1, 100))

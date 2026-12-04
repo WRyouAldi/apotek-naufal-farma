@@ -244,7 +244,14 @@ function renderCart(){
 function clearCart(){cart=[];renderCart();}
 
 function getHistory(){
-  try{return JSON.parse(localStorage.getItem("naufal_farma_transactions")||"[]")}catch(e){return[]}
+  try{
+    if(window.Android&&typeof Android.listSales==="function"){
+      const rows=JSON.parse(Android.listSales(500)||"[]");
+      localStorage.setItem("naufal_farma_transactions",JSON.stringify(rows));
+      return rows;
+    }
+    return JSON.parse(localStorage.getItem("naufal_farma_transactions")||"[]");
+  }catch(e){try{return JSON.parse(localStorage.getItem("naufal_farma_transactions")||"[]")}catch(_){return[]}}
 }
 function saveTransaction(){
   if(!cart.length){alert("Keranjang masih kosong.");return;}
@@ -281,7 +288,7 @@ function showHistory(){
       <div class="small">${esc(t.date)} • ${t.items.reduce((a,x)=>a+x.qty,0)} item</div>
       <div style="margin-top:4px"><b>${rupiah(t.total)}</b> • Bayar ${rupiah(t.cash)} • Kembali ${rupiah(t.change)}</div>
       <div class="small" style="margin-top:4px">${t.items.map(x=>esc(x.name)+" × "+x.qty).join(", ")}</div>
-      <button class="danger" style="margin-top:7px;padding:6px 10px" onclick="deleteTransaction(${t.id})">Hapus</button>
+      
     </div>`).join("")+'</div>';
 }
 function deleteTransaction(id){

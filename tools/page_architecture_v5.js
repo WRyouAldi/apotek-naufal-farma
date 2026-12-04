@@ -69,10 +69,16 @@
   try{
     const count=window.Android&&typeof window.Android.productCount==='function'?Number(window.Android.productCount()):0;
     hero.querySelector('[data-hero-products]').textContent=count>0?count.toLocaleString('id-ID')+'+':'Database Offline';
+    const stat=document.querySelector('.stat-products b');
+    if(stat&&count>0)stat.textContent=count.toLocaleString('id-ID');
   }catch(e){hero.querySelector('[data-hero-products]').textContent='Database Offline';}
 
   const home=document.createElement('section'); home.id='nfHome'; home.className='nf-page';
   home.append(welcome,stats,quick);
+  const outShortcut=document.createElement('button');
+  outShortcut.type='button';outShortcut.className='quick-btn';outShortcut.innerHTML='<span>↗</span><b>Barang Keluar</b><small>Rusak, kedaluwarsa, internal</small>';
+  outShortcut.addEventListener('click',()=>window.nfGo('out'));
+  quick.querySelector('.quick-grid')?.appendChild(outShortcut);
   if(legacyStatus) home.appendChild(legacyStatus);
 
   const more=document.createElement('div'); more.className='nf-more-link';
