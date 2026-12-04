@@ -314,7 +314,7 @@ class MainActivity : Activity() {
         private fun toast(message: String) = runOnUiThread { Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show() }
     }
 
-    class ProductDb(context: android.content.Context) : SQLiteOpenHelper(context, "naufal_products.db", null, 2) {
+    class ProductDb(context: android.content.Context) : SQLiteOpenHelper(context, "naufal_products.db", null, 3) {
         override fun onConfigure(db: SQLiteDatabase) {
             super.onConfigure(db)
             db.setForeignKeyConstraintsEnabled(true)
