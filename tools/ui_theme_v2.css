@@ -75,6 +75,9 @@
  --nf-spatial-edge-hi:rgba(224,255,239,.48);
  --nf-spatial-shadow:0 20px 48px rgba(0,18,13,.30),inset 0 1px 0 rgba(255,255,255,.13);
  --nf-spatial-blur:12px;
+ 
+ 
+ 
 }
 
 
@@ -2052,12 +2055,12 @@ body:not(.nf-home-active) #barangKeluarSection label{color:var(--nf-muted)!impor
    Keeps pharmacy workflows familiar, legible and touch-friendly.
    ========================================================= */
 :root{
- --nf-spatial-glass:rgba(11,89,68,.96);
- --nf-spatial-glass-strong:rgba(7,59,47,.98);
- --nf-spatial-edge:rgba(224,255,239,.26);
- --nf-spatial-edge-hi:rgba(224,255,239,.48);
- --nf-spatial-shadow:0 20px 48px rgba(0,18,13,.30),inset 0 1px 0 rgba(255,255,255,.13);
- --nf-spatial-blur:12px;
+ 
+ 
+ 
+ 
+ 
+ 
 }
 html,body{
  background:
