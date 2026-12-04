@@ -1,4 +1,80 @@
-:root{--nf-green:#087f63;--nf-green-2:#0ba37d;--nf-green-dark:#075b49;--nf-bg:#edf4f2;--nf-text:#16362e;--nf-muted:#71827c;--nf-glass:rgba(255,255,255,.58);--nf-glass-strong:rgba(255,255,255,.72);--nf-shadow:0 12px 34px rgba(23,72,61,.12)}
+/* =========================================================
+   NAUFAL FARMA — SINGLE SOURCE OF TRUTH DESIGN TOKENS
+   Dark Emerald Clinical Premium
+   ========================================================= */
+:root{
+ /* Brand palette */
+ --nf-forest:#062B22;
+ --nf-forest-2:#0B4939;
+ --nf-forest-3:#105440;
+ --nf-mint:#B9EFD4;
+ --nf-mint-2:#D9FFEA;
+ --nf-accent:#65D59C;
+ --nf-ink:#073528;
+ --nf-white:#F5FFF9;
+ --nf-muted:#C4E0D2;
+ --nf-line:rgba(207,244,222,.30);
+ /* Semantic colors */
+ --nf-success:#34C78A;
+ --nf-warning:#F5B942;
+ --nf-danger:#FF7777;
+ --nf-info:#65BFFF;
+ --nf-success-bg:rgba(52,199,138,.16);
+ --nf-warning-bg:rgba(245,185,66,.16);
+ --nf-danger-bg:rgba(255,119,119,.16);
+ --nf-info-bg:rgba(101,191,255,.16);
+ /* Legacy aliases: keep existing component selectors compatible */
+ --nf-green:#08785B;
+ --nf-green-2:#0B8A69;
+ --nf-green-dark:#062B22;
+ --nf-bg:#062B22;
+ --nf-bg-2:#0A382C;
+ --nf-text:#F5FFF9;
+ --nf-app-text:#F5FFF9;
+ --nf-app-muted:#C4E0D2;
+ --nf-panel:#0B4939;
+ --nf-panel-2:#105440;
+ --nf-panel-line:rgba(185,239,212,.28);
+ --nf-surface:#0B4939;
+ --nf-surface-solid:#0B4939;
+ --nf-glass:rgba(11,73,57,.94);
+ --nf-glass-strong:rgba(16,84,64,.96);
+ --nf-glass-line:rgba(185,239,212,.30);
+ --nf-pearl:#0B4939;
+ --nf-silver:#105440;
+ --nf-cyan:#123F39;
+ --nf-amber:#3E351F;
+ --nf-danger-bg:rgba(255,119,119,.16);
+ --nf-navy:#062B22;
+ --nf-muted:#C4E0D2;
+ --nf-sub:#C4E0D2;
+ --nf-hero-bg:#052F25;
+ --nf-hero-surface:#0B4939;
+ --nf-hero-surface-2:#104F3E;
+ --nf-hero-text:#F5FFF9;
+ --nf-hero-muted:#C4E0D2;
+ --nf-hero-accent:#B9EFD4;
+ --nf-hero-ink:#073528;
+ --nf-hero-line:rgba(207,244,222,.30);
+ --nf-shadow:0 12px 34px rgba(0,0,0,.20);
+ --nf-shadow-lg:0 18px 44px rgba(0,0,0,.24);
+ --nf-shadow-soft:0 8px 24px rgba(0,0,0,.16);
+ --nf-glass-shadow:0 18px 45px rgba(0,0,0,.20);
+ --pearl-edge:rgba(185,239,212,.30);
+ /* Layout and motion */
+ --nf-space-1:4px;--nf-space-2:8px;--nf-space-3:12px;
+ --nf-space-4:16px;--nf-space-5:20px;--nf-space-6:24px;
+ --nf-radius-sm:10px;--nf-radius-md:14px;--nf-radius-lg:20px;--nf-radius-xl:26px;
+ --nf-ease-out:cubic-bezier(.23,1,.32,1);
+ --nf-ease-in-out:cubic-bezier(.77,0,.175,1);
+ --nf-motion-press:140ms;--nf-motion-popover:180ms;--nf-motion-drawer:220ms;
+ --nf-app-bg:#062B22;
+ --nf-app-shadow:0 14px 34px rgba(0,0,0,.20);
+ --nf-cyan:#123F39;
+ --nf-danger:#FF7777;
+}
+
+
 *{box-sizing:border-box}html,body{margin:0!important;background:var(--nf-bg)!important;color:var(--nf-text)!important;font-family:Inter,Roboto,Arial,sans-serif!important;-webkit-font-smoothing:antialiased}body{padding-bottom:92px!important;overflow-x:hidden}
 header{position:relative!important;top:auto!important;z-index:10!important;padding:15px!important;background:linear-gradient(145deg,#087b60,#0ba37d)!important;border-radius:0 0 30px 30px!important;box-shadow:0 9px 28px rgba(5,76,58,.18)!important;color:#fff!important}.topbar{max-width:760px;margin:auto;display:flex!important;align-items:center!important;gap:11px!important}.brand-mark{width:48px!important;height:48px!important;flex:0 0 48px!important}.brand-mark svg{width:100%!important;height:100%!important}.brand-text{min-width:0!important;flex:1!important}.brand-text h1{margin:0!important;font-size:19px!important;line-height:1.12!important;font-weight:800!important}.brand-text div{margin-top:4px!important;font-size:10px!important;opacity:.88!important}.top-notify{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:50%!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.2)!important}
 .wrap{max-width:760px!important;margin:auto!important;padding:14px 13px 24px!important}.welcome-card{position:relative!important;overflow:hidden!important;min-height:110px!important;margin:0 0 12px!important;padding:17px 18px!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.8)!important;background:linear-gradient(135deg,rgba(231,250,244,.82),rgba(255,255,255,.56))!important;box-shadow:var(--nf-shadow)!important;backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important}.welcome-card:before{content:"";position:absolute;width:150px;height:150px;right:-55px;top:-65px;border-radius:50%;background:rgba(96,211,180,.22);filter:blur(2px)}.welcome-card:after{content:"";position:absolute;width:80px;height:80px;right:42px;bottom:-48px;border-radius:50%;background:rgba(255,255,255,.42)}.welcome-copy{position:relative!important;z-index:2!important}.welcome-card h2{margin:0 0 4px!important;font-size:21px!important;line-height:1.15!important}.welcome-card p{margin:0!important;font-size:11px!important;color:var(--nf-muted)!important}.welcome-logo{position:absolute!important;right:18px!important;bottom:10px!important;width:62px!important;height:62px!important;z-index:2!important}
@@ -64,25 +140,7 @@ header{position:relative!important;top:auto!important;z-index:10!important;paddi
    NAUFAL FARMA VISUAL IDENTITY V4
    Fresh emerald + deep navy pharmacy identity
    ========================================================= */
-:root{
-  --nf-green:#087f63;
-  --nf-green-2:#11a982;
-  --nf-green-dark:#064f42;
-  --nf-navy:#17324d;
-  --nf-bg:#f2f7f5;
-  --nf-bg-2:#e8f2ef;
-  --nf-text:#17342d;
-  --nf-muted:#71817c;
-  --nf-line:#dce9e4;
-  --nf-surface:rgba(255,255,255,.82);
-  --nf-surface-solid:#fff;
-  --nf-mint:#e3f5ef;
-  --nf-cyan:#e7f4f7;
-  --nf-amber:#fff3df;
-  --nf-danger:#fdebea;
-  --nf-shadow:0 12px 32px rgba(24,67,57,.10);
-  --nf-shadow-lg:0 18px 44px rgba(20,61,51,.14);
-}
+
 html,body{background:var(--nf-bg)!important;color:var(--nf-text)!important}
 body{font-family:Inter,Roboto,Arial,sans-serif!important}
 header{
@@ -181,25 +239,7 @@ header{
    Preserve glass blur, translucency, depth and rounded geometry.
    Replace green-first identity with pearl white / ice / graphite.
    ========================================================= */
-:root{
-  --nf-green:#536779;
-  --nf-green-2:#8397a8;
-  --nf-green-dark:#273746;
-  --nf-navy:#273746;
-  --nf-bg:#f7f8fa;
-  --nf-bg-2:#edf1f5;
-  --nf-text:#202a34;
-  --nf-muted:#75808c;
-  --nf-line:#dfe5eb;
-  --nf-surface:rgba(255,255,255,.76);
-  --nf-surface-solid:#fff;
-  --nf-mint:#edf1f5;
-  --nf-cyan:#edf3f8;
-  --nf-amber:#f7f2e9;
-  --nf-danger:#f8eded;
-  --nf-shadow:0 12px 32px rgba(43,57,72,.075);
-  --nf-shadow-lg:0 18px 44px rgba(43,57,72,.10);
-}
+
 html,body{background:radial-gradient(ellipse at 10% 0%,#fff 0%,#f7f8fa 48%,#edf1f5 100%)!important;color:var(--nf-text)!important}
 header{
   color:#273746!important;
@@ -296,11 +336,7 @@ header{
    CRYSTAL LIQUID WHITE — GLOBAL SURFACE NORMALIZATION
    Applied last so legacy green theme fragments cannot bleed through.
    ========================================================= */
-:root{
- --nf-green:#536779!important;--nf-green-2:#8799aa!important;--nf-green-dark:#273746!important;
- --nf-bg:#f7f9fc!important;--nf-text:#202a34!important;--nf-muted:#75808c!important;
- --nf-shadow:0 12px 32px rgba(43,57,72,.075)!important;
-}
+
 html,body,.wrap,.nf-page{background:transparent!important;color:#202a34!important}
 body{background:radial-gradient(ellipse at 8% 0%,#fff 0%,#f8fafc 55%,#edf2f7 100%)!important}
 header{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(241,245,249,.86))!important;color:#273746!important;border:1px solid rgba(255,255,255,.96)!important;border-top:0!important;box-shadow:0 12px 34px rgba(43,57,72,.08),inset 0 1px 0 #fff!important}
@@ -359,18 +395,7 @@ button:not(.nf-crud-del):not(.danger):not(.nf-del):not(.nf-print):not(.nf-crud-s
 
 
 /* FINAL PASS — TRUE PEARL WHITE CRYSTAL LIQUID */
-:root{
- --nf-green:#667789!important;
- --nf-green-2:#aab7c4!important;
- --nf-green-dark:#344252!important;
- --nf-bg:#f8fafc!important;
- --nf-text:#263342!important;
- --nf-muted:#7a8794!important;
- --nf-line:rgba(214,223,232,.82)!important;
- --nf-glass:rgba(255,255,255,.66)!important;
- --nf-glass-strong:rgba(255,255,255,.82)!important;
- --nf-shadow:0 12px 34px rgba(49,65,82,.075)!important;
-}
+
 html,body{min-height:100%;background:#f8fafc!important;color:#263342!important}
 body{background:radial-gradient(ellipse at 12% -5%,#fff 0%,#fbfcfe 46%,#f0f4f8 100%) fixed!important}
 header{
@@ -470,13 +495,7 @@ button:not(.nf-crud-del):not(.danger):not(.nf-del):not(.nf-print):not(.nf-crud-s
    Pure pearl-white surfaces, graphite typography, glass blur,
    specular highlights and soft neutral shadows.
    ========================================================= */
-:root{
- --nf-green:#59636d;--nf-green-2:#7b8792;--nf-green-dark:#303943;
- --nf-bg:#f7f8fa;--nf-bg-2:#eef1f5;--nf-text:#20252b;--nf-muted:#737d88;
- --nf-line:rgba(255,255,255,.9);--nf-glass:rgba(255,255,255,.64);
- --nf-glass-strong:rgba(255,255,255,.82);
- --nf-shadow:0 12px 34px rgba(34,43,54,.085);
-}
+
 html,body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,#f7f8fa 42%,#edf0f4 100%)!important;color:#20252b!important}
 body{background-attachment:fixed!important}
 header,.topbar,header .topbar{background:rgba(255,255,255,.78)!important;color:#20252b!important;border:1px solid rgba(255,255,255,.96)!important;box-shadow:0 10px 30px rgba(37,45,56,.07),inset 0 1px 0 #fff!important;backdrop-filter:blur(28px) saturate(155%)!important;-webkit-backdrop-filter:blur(28px) saturate(155%)!important}
@@ -590,7 +609,7 @@ input:focus,select:focus,textarea:focus{border-color:#b8c1cb!important;box-shado
 
 /* FINAL DESIGN SYSTEM — PEARL LIQUID GLASS
    Replaces the previous green/flat visual layers while preserving app layout and functionality. */
-:root{--nf-green:#626975;--nf-green-2:#8f969f;--nf-green-dark:#3d434c;--nf-bg:#eeedef;--nf-text:#24262b;--nf-muted:#7a7d84;--nf-glass:rgba(255,255,255,.58);--nf-glass-strong:rgba(255,255,255,.76);--nf-shadow:0 18px 44px rgba(49,48,46,.085),0 3px 10px rgba(49,48,46,.035);--pearl-edge:rgba(255,255,255,.92)}
+
 *{box-sizing:border-box}
 html,body{color:var(--nf-text)!important;background:radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.98),transparent 36%),radial-gradient(ellipse at 96% 24%,rgba(221,217,211,.72),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.88),transparent 42%),linear-gradient(145deg,#e9e8e8 0%,#f6f5f3 48%,#e9ebee 100%) fixed!important;font-family:Inter,Roboto,"Helvetica Neue",Arial,sans-serif!important;-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden!important;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
@@ -641,10 +660,7 @@ button,#scanBarcode,.nf-crud-add,.nf-crud-import-btn,.nf-crud-save,.nf-report-ac
 
 /* ===== PEARL GLASS REDESIGN / OVERRIDES LEGACY VISUALS =====
    Explicitly replaces the original green theme and flat card hierarchy. */
-:root{
- --nf-pearl:#f6f5f2;--nf-silver:#e3e5e8;--nf-ink:#222831;--nf-sub:#7b818a;
- --nf-glass-line:rgba(255,255,255,.94);--nf-glass-shadow:0 18px 45px rgba(45,49,55,.09),0 3px 9px rgba(45,49,55,.035);
-}
+
 html,body{background-color:#eeeff1!important;background-image:radial-gradient(ellipse at 8% 5%,rgba(255,255,255,.98) 0,transparent 32%),radial-gradient(ellipse at 96% 20%,rgba(218,218,215,.7) 0,transparent 29%),radial-gradient(ellipse at 55% 75%,rgba(255,255,255,.8) 0,transparent 36%),linear-gradient(150deg,#e8e9eb 0%,#f7f6f3 44%,#e8ebef 100%)!important;background-attachment:fixed!important;color:var(--nf-ink)!important}
 body{min-height:100dvh!important}
 header,.topbar,.header-inner{color:var(--nf-ink)!important}
@@ -723,13 +739,7 @@ button:active{transform:scale(.975)!important}
    APOTEK NAUFAL FARMA — PRO MAX PEARL CRYSTAL DESIGN LAYER
    Visual-only refresh. No business logic or print rules changed.
    ========================================================== */
-:root{
-  --nf-ink:#222833;--nf-muted:#78818e;--nf-pearl:#f6f7f8;
-  --nf-surface:rgba(255,255,255,.78);--nf-edge:rgba(255,255,255,.96);
-  --nf-silver:#dfe3e8;--nf-shadow:0 18px 44px rgba(50,58,70,.085);
-  --nf-shadow-soft:0 8px 24px rgba(50,58,70,.055);
-  --nf-gold:#d7b997;--nf-green:#15866d;--nf-green-2:#29a88b;
-}
+
 html{background:#f2f3f5!important}
 body{
   color:var(--nf-ink)!important;
@@ -916,11 +926,7 @@ html,body{max-width:100%!important;overflow-x:clip!important}
    Based on user-provided grayscale glass reference.
    Visual-only layer; preserve all business logic and print styles.
    ========================================================== */
-:root{
-  --nf-bg:#a7abb3;--nf-ink:#f6f7f9;--nf-muted:#c3c7ce;
-  --nf-glass:rgba(70,74,83,.66);--nf-glass-strong:rgba(48,52,60,.88);
-  --nf-shadow:0 18px 42px rgba(10,12,17,.24);
-}
+
 html,body{
   background:#a7abb3!important;color:#f4f5f7!important;
   max-width:100%!important;width:100%!important;
@@ -1069,14 +1075,7 @@ body.nf-hero-active .nf-glass-nav{display:none!important}
    NAUFAL FARMA — HERO-ALIGNED APP THEME
    Shared visual language for hero, dashboard and all modules
    ========================================================= */
-:root{
- --nf-forest:#062b22;--nf-forest-2:#0a3c30;--nf-forest-3:#105440;
- --nf-mint:#b9efd4;--nf-mint-2:#d9f7e7;--nf-accent:#65d59c;
- --nf-app-bg:#08271f;--nf-panel:rgba(13,58,46,.92);
- --nf-panel-2:rgba(17,69,55,.88);--nf-panel-line:rgba(177,239,207,.20);
- --nf-app-text:#f3fbf6;--nf-app-muted:#b8d0c3;
- --nf-app-shadow:0 14px 34px rgba(0,0,0,.20);
-}
+
 html,body{background:var(--nf-app-bg)!important;color:var(--nf-app-text)!important}
 body{padding-bottom:104px!important}
 body:not(.nf-hero-active){background:radial-gradient(ellipse at 50% -12%,#145541 0%,#0a3429 34%,#06271f 78%) fixed!important}
@@ -1234,14 +1233,7 @@ body:not(.nf-hero-active) .nf-page{animation:nfPageIn .18s ease}
    NF UI QUALITY LAYER — consolidated tokens and interaction
    Keep functional navigation instant; reserve motion for feedback.
    ========================================================= */
-:root{
- --nf-space-1:4px;--nf-space-2:8px;--nf-space-3:12px;--nf-space-4:16px;
- --nf-space-5:20px;--nf-space-6:24px;--nf-radius-sm:10px;--nf-radius-md:14px;
- --nf-radius-lg:20px;--nf-radius-xl:26px;
- --nf-ease-out:cubic-bezier(.23,1,.32,1);
- --nf-ease-in-out:cubic-bezier(.77,0,.175,1);
- --nf-motion-press:140ms;--nf-motion-popover:180ms;--nf-motion-drawer:220ms;
-}
+
 html{scroll-behavior:auto!important}
 body:not(.nf-hero-active) .nf-page{animation:none!important}
 body:not(.nf-hero-active) button,
@@ -1303,11 +1295,7 @@ body:not(.nf-hero-active) .status-err{color:#ffb6ad!important}
 
 
 /* NF CONTRAST HOTFIX V1 — dark emerald surfaces, readable controls, safe navigation */
-:root{
- --nf-hero-bg:#052f25;--nf-hero-surface:#0b4939;--nf-hero-surface-2:#104f3e;
- --nf-hero-text:#f5fff9;--nf-hero-muted:#c4e0d2;--nf-hero-accent:#b9efd4;
- --nf-hero-ink:#073528;--nf-hero-line:rgba(207,244,222,.30);
-}
+
 body{
  color:var(--nf-hero-text)!important;
  padding-bottom:calc(126px + env(safe-area-inset-bottom))!important;
@@ -1457,11 +1445,7 @@ body.nf-home-active #nfHero .nf-hero-drawer{
 
 
 /* NF ONE-SCREEN HOME V2 — compact Hero + dashboard, dark emerald consistently */
-:root{
- --nf-forest:#062b22!important;--nf-forest-2:#0b4939!important;
- --nf-forest-3:#105440!important;--nf-mint:#b9efd4!important;
- --nf-text:#f5fff9!important;--nf-muted:#c4e0d2!important;
-}
+
 html,body{background:#062b22!important;color:#f5fff9!important}
 body.nf-home-active{
  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
@@ -1626,3 +1610,120 @@ body.nf-home-active #nfHome .nf-more-link{background:linear-gradient(145deg,#104
 
 /* Hide the legacy footer note on compact home; database count is already shown in KPI/Hero */
 body.nf-home-active #nfHome>.small{display:none!important}
+
+
+/* =========================================================
+   NF DESIGN SYSTEM APPLICATION — all modules use shared tokens
+   Visual-only layer. No feature handlers, IDs, or data logic changed.
+   ========================================================= */
+html,body{background:var(--nf-forest)!important;color:var(--nf-white)!important}
+body{font-family:Inter,Roboto,Arial,sans-serif!important}
+body:not(.nf-home-active)>header{
+ background:linear-gradient(135deg,var(--nf-forest),var(--nf-forest-2))!important;
+ color:var(--nf-white)!important;border-color:var(--nf-panel-line)!important
+}
+body:not(.nf-home-active) .wrap{color:var(--nf-white)!important}
+body:not(.nf-home-active) .nf-page-head,
+body:not(.nf-home-active) .nf-page-intro,
+body:not(.nf-home-active) .card,
+body:not(.nf-home-active) #laporanSection,
+body:not(.nf-home-active) .search-card,
+body:not(.nf-home-active) #barangKeluarSection,
+body:not(.nf-home-active) .nf-crud-host,
+body:not(.nf-home-active) .nf-sync-host{
+ color:var(--nf-white)!important;background:var(--nf-forest-2)!important;
+ border:1px solid var(--nf-panel-line)!important;box-shadow:var(--nf-shadow)!important
+}
+body:not(.nf-home-active) .nf-page-head h2,
+body:not(.nf-home-active) .nf-page-intro,
+body:not(.nf-home-active) #barangKeluarSection h2,
+body:not(.nf-home-active) #barangKeluarSection h3,
+body:not(.nf-home-active) #laporanSection h3,
+body:not(.nf-home-active) #laporanSection p,
+body:not(.nf-home-active) .nf-crud-host h2,
+body:not(.nf-home-active) .nf-crud-host h3,
+body:not(.nf-home-active) .nf-sync-host h2,
+body:not(.nf-home-active) .nf-sync-host h3{color:var(--nf-white)!important}
+body:not(.nf-home-active) .nf-page-head p,
+body:not(.nf-home-active) .nf-page-intro p,
+body:not(.nf-home-active) .code,
+body:not(.nf-home-active) .meta,
+body:not(.nf-home-active) .small,
+body:not(.nf-home-active) .change,
+body:not(.nf-home-active) .nf-crud-host small,
+body:not(.nf-home-active) .nf-sync-host small{color:var(--nf-muted)!important}
+body:not(.nf-home-active) button,
+body:not(.nf-home-active) .nf-report-action,
+body:not(.nf-home-active) #barangKeluarSection button,
+body:not(.nf-home-active) .nf-crud-host button,
+body:not(.nf-home-active) .nf-sync-host button{
+ color:var(--nf-ink)!important;background:var(--nf-mint)!important;
+ border:1px solid var(--nf-mint-2)!important;box-shadow:none!important
+}
+body:not(.nf-home-active) button.secondary,
+body:not(.nf-home-active) .btn-secondary,
+body:not(.nf-home-active) #clearBtn,
+body:not(.nf-home-active) #historyBtn,
+body:not(.nf-home-active) #backupBtn,
+body:not(.nf-home-active) #restoreBtn,
+body:not(.nf-home-active) #barangKeluarSection .secondary{
+ color:var(--nf-white)!important;background:var(--nf-panel)!important;
+ border:1px solid var(--nf-panel-line)!important
+}
+body:not(.nf-home-active) input,
+body:not(.nf-home-active) select,
+body:not(.nf-home-active) textarea,
+body:not(.nf-home-active) #laporanSection input,
+body:not(.nf-home-active) #barangKeluarSection input,
+body:not(.nf-home-active) #barangKeluarSection select,
+body:not(.nf-home-active) .nf-crud-host input,
+body:not(.nf-home-active) .nf-crud-host select{
+ color:var(--nf-white)!important;background:var(--nf-forest)!important;
+ border:1px solid rgba(185,239,212,.48)!important;border-radius:var(--nf-radius-md)!important
+}
+body:not(.nf-home-active) input::placeholder,
+body:not(.nf-home-active) textarea::placeholder{color:var(--nf-muted)!important;opacity:1!important}
+body:not(.nf-home-active) table{background:var(--nf-forest-2)!important;color:var(--nf-white)!important}
+body:not(.nf-home-active) th{background:var(--nf-forest-3)!important;color:var(--nf-white)!important}
+body:not(.nf-home-active) td{background:transparent!important;color:var(--nf-white)!important}
+body:not(.nf-home-active) td,body:not(.nf-home-active) th{border-color:var(--nf-panel-line)!important}
+body:not(.nf-home-active) .price,body:not(.nf-home-active) .total{color:var(--nf-mint)!important}
+body:not(.nf-home-active) .status-ok{color:var(--nf-success)!important}
+body:not(.nf-home-active) .status-err{color:#FFAAA3!important}
+body:not(.nf-home-active) .nf-glass-nav{
+ background:rgba(4,35,27,.97)!important;border-color:var(--nf-panel-line)!important
+}
+body:not(.nf-home-active) .nf-glass-nav button{color:var(--nf-muted)!important;background:transparent!important;border:0!important}
+body:not(.nf-home-active) .nf-glass-nav button.active{color:var(--nf-ink)!important;background:var(--nf-mint)!important}
+body:not(.nf-home-active) .nf-glass-nav button.active span,
+body:not(.nf-home-active) .nf-glass-nav button.active b{color:var(--nf-ink)!important}
+.nf-hero-page{color:var(--nf-white)!important}
+.nf-hero-page .nf-hero-cta{background:var(--nf-mint)!important;color:var(--nf-ink)!important}
+.nf-hero-page .nf-hero-cta *{color:var(--nf-ink)!important}
+.nf-hero-page .nf-hero-copy h1 em{color:var(--nf-mint)!important}
+.nf-home-active .nf-home-tools button{background:var(--nf-mint)!important;color:var(--nf-ink)!important}
+.nf-home-active .nf-home-tools button *{color:var(--nf-ink)!important}
+.nf-home-active .quick-btn{background:linear-gradient(145deg,var(--nf-forest-3),var(--nf-forest-2))!important;color:var(--nf-white)!important}
+.nf-home-active .quick-btn b{color:var(--nf-white)!important}
+.nf-home-active .quick-btn small{color:var(--nf-muted)!important}
+.nf-home-active .quick-btn>span{background:rgba(185,239,212,.16)!important;color:var(--nf-mint)!important}
+#laporanSection .nf-report-quick button,#laporanSection .nf-excel{
+ background:var(--nf-mint)!important;color:var(--nf-ink)!important
+}
+#laporanSection .nf-print{background:var(--nf-green)!important;color:var(--nf-white)!important}
+#laporanSection .nf-print *{color:var(--nf-white)!important}
+#reportPreview .mobile-item{background:var(--nf-forest-3)!important;border-color:var(--nf-panel-line)!important}
+#reportPreview .item-name,#reportPreview .item-meta b{color:var(--nf-white)!important}
+#reportPreview .item-meta span{color:var(--nf-muted)!important}
+#reportPreview .mobile-total b{color:var(--nf-mint)!important}
+.nf-status-success{background:var(--nf-success-bg)!important;color:var(--nf-success)!important}
+.nf-status-warning{background:var(--nf-warning-bg)!important;color:var(--nf-warning)!important}
+.nf-status-danger{background:var(--nf-danger-bg)!important;color:#FFAAA3!important}
+.nf-status-info{background:var(--nf-info-bg)!important;color:var(--nf-info)!important}
+@media(prefers-reduced-transparency:reduce){
+ body:not(.nf-home-active) .nf-page-head,
+ body:not(.nf-home-active) .nf-page-intro,
+ body:not(.nf-home-active) .card,
+ body:not(.nf-home-active) #laporanSection,
+ body:not(.nf-home-active) .nf-glass-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
