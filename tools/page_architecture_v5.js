@@ -59,7 +59,7 @@
     <div class="nf-hero-drawer" hidden>
       <button data-hero-page="home">Dashboard</button><button data-hero-page="price">Cek Harga</button>
       <button data-hero-page="transaction">Transaksi</button><button data-hero-page="out">Barang Keluar</button>
-      <button data-hero-page="items">Daftar Item</button><button data-hero-page="report">Laporan</button>
+      <button data-hero-page="items">▤ &nbsp; Daftar Item</button><button data-hero-page="sync">↻ &nbsp; Sync Data</button><button data-hero-page="report">▥ &nbsp; Laporan</button>
     </div>`;
   // Hero is the opening section of the home page, not a separate route.
   // Compact single-screen home: the Hero is the dashboard masthead, not a separate scroll section.
