@@ -3004,3 +3004,14 @@ body.nf-home-active #nfHero .nf-hero-bottom{display:none!important}
  body.nf-home-active #nfHero .nf-hero-image{height:104px!important}
  body.nf-home-active #nfHero .nf-hero-copy{margin-bottom:8px!important}
 }
+
+
+/* APP BACKGROUND ONLY — preserve current layout and component styling */
+html,body{
+ background:#B9EFD4!important;
+}
+body.nf-home-active{
+ background:
+  radial-gradient(ellipse at 8% 0%,#F0FFF7 0%,rgba(240,255,247,.72) 20%,transparent 48%),
+  linear-gradient(155deg,#D9FFEA 0%,#B9EFD4 48%,#75D9AE 100%)!important;
+}
