@@ -1,30 +1,30 @@
 /* =========================================================
    NAUFAL FARMA — SINGLE SOURCE OF TRUTH DESIGN TOKENS
-   Dark Emerald Clinical Premium
+   Mist Mint + Accent Mint Clinical System
    ========================================================= */
 :root{
  /* Brand palette */
- --nf-forest:#062B22;
- --nf-forest-2:#0B4939;
+ --nf-forest:#073B2F;
+ --nf-forest-2:#0B5944;
  --nf-forest-3:#105440;
  --nf-mint:#B9EFD4;
  --nf-mint-2:#D9FFEA;
- --nf-accent:#65D59C;
- --nf-ink:#073528;
+ --nf-accent:#B9EFD4;
+ --nf-ink:#073B2F;
  --nf-white:#F5FFF9;
  --nf-muted:#C4E0D2;
  --nf-line:rgba(207,244,222,.30);
  /* Semantic colors */
- --nf-success:#34C78A;
+ --nf-success:#17845B;
  --nf-warning:#F5B942;
  --nf-danger:#FF7777;
  --nf-info:#65BFFF;
- --nf-success-bg:rgba(52,199,138,.16);
+ --nf-success-bg:rgba(23,132,91,.14);
  --nf-warning-bg:rgba(245,185,66,.16);
  --nf-info-bg:rgba(101,191,255,.16);
  /* Legacy aliases: keep existing component selectors compatible */
- --nf-green:#08785B;
- --nf-green-2:#0B8A69;
+ --nf-green:#B9EFD4;
+ --nf-green-2:#D9FFEA;
  --nf-green-dark:#062B22;
  --nf-bg:#062B22;
  --nf-bg-2:#0A382C;
@@ -45,7 +45,7 @@
  --nf-amber:#3E351F;
  --nf-danger-bg:rgba(255,119,119,.16);
  --nf-navy:#062B22;
- --nf-muted:#C4E0D2;
+ 
  --nf-sub:#C4E0D2;
  --nf-hero-bg:#052F25;
  --nf-hero-surface:#0B4939;
@@ -67,8 +67,14 @@
  --nf-ease-out:cubic-bezier(.23,1,.32,1);
  --nf-ease-in-out:cubic-bezier(.77,0,.175,1);
  --nf-motion-press:140ms;--nf-motion-popover:180ms;--nf-motion-drawer:220ms;
- --nf-app-bg:#062B22;
+ --nf-app-bg:#F5F8F6;
  --nf-app-shadow:0 14px 34px rgba(0,0,0,.20);
+ --nf-spatial-glass:rgba(11,89,68,.96);
+ --nf-spatial-glass-strong:rgba(7,59,47,.98);
+ --nf-spatial-edge:rgba(224,255,239,.26);
+ --nf-spatial-edge-hi:rgba(224,255,239,.48);
+ --nf-spatial-shadow:0 20px 48px rgba(0,18,13,.30),inset 0 1px 0 rgba(255,255,255,.13);
+ --nf-spatial-blur:12px;
 }
 
 
@@ -2046,12 +2052,12 @@ body:not(.nf-home-active) #barangKeluarSection label{color:var(--nf-muted)!impor
    Keeps pharmacy workflows familiar, legible and touch-friendly.
    ========================================================= */
 :root{
- --nf-spatial-glass:rgba(18,66,54,.70);
- --nf-spatial-glass-strong:rgba(7,45,35,.88);
+ --nf-spatial-glass:rgba(11,89,68,.96);
+ --nf-spatial-glass-strong:rgba(7,59,47,.98);
  --nf-spatial-edge:rgba(224,255,239,.26);
  --nf-spatial-edge-hi:rgba(224,255,239,.48);
  --nf-spatial-shadow:0 20px 48px rgba(0,18,13,.30),inset 0 1px 0 rgba(255,255,255,.13);
- --nf-spatial-blur:18px;
+ --nf-spatial-blur:12px;
 }
 html,body{
  background:
@@ -2251,9 +2257,9 @@ body:after{width:180px;height:180px;bottom:13%;left:-95px;background:#2E9875}
 
 /* READABILITY GUARD — Android handset / glass surfaces */
 :root{
- --nf-spatial-glass:rgba(11,73,57,.96);
- --nf-spatial-glass-strong:rgba(6,43,34,.98);
- --nf-spatial-blur:12px;
+ 
+ 
+ 
 }
 /* Keep text-bearing cards opaque enough that wallpaper/glow cannot wash out
    product names, prices, stock values, report totals or form labels. */
@@ -2508,12 +2514,12 @@ body.nf-home-active #nfHome{padding-bottom:78px!important}
    emerald as the interactive/highlight accent across the app.
    ========================================================= */
 :root{
- --nf-accent:#B9EFD4;
- --nf-green:#B9EFD4;
- --nf-green-2:#D9FFEA;
- --nf-success:#B9EFD4;
- --nf-success-bg:rgba(185,239,212,.16);
- --nf-hero-accent:#B9EFD4;
+ 
+ 
+ 
+ 
+ 
+ 
 }
 /* Brand marks, prices, indicators and selected states */
 .stat-card em,.price,#laporanSection h3 small,
@@ -2577,12 +2583,12 @@ body.nf-home-active #nfHome .quick-btn>span{
    Supersedes legacy hero/one-screen/glass overrides above.
    ========================================================= */
 :root{
- --nf-mint:#B9EFD4;
+ 
  --nf-mint-bright:#D9FFEA;
- --nf-forest:#073B2F;
- --nf-forest-2:#0B5944;
- --nf-ink:#073B2F;
- --nf-app-bg:linear-gradient(150deg,#B9EFD4 0%,#42B98A 22%,#0D7558 57%,#073B2F 100%);
+ 
+ 
+ 
+ 
 }
 /* Green-to-mint ambient background; no photographic layer behind text. */
 html,body{
