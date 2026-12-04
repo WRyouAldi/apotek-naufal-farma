@@ -49,10 +49,10 @@ for style_id in [
     'naufalPageArchitectureV3','naufalIdentityV4','naufalArchitectureV5Css',
     'bottomNavStyle','naufalPharmacyThemeV2','naufalLiquidThemeV3',
 ]:
-    s=re.sub(r'<style id="'+style_id+r'">.*?</style>\\s*','',s,flags=re.S)
+    s=re.sub(r'<style id="'+style_id+r'">.*?</style>\s*','',s,flags=re.S)
 
 # Remove the original unlabelled monolithic baseline theme as well.
-s=re.sub(r'<style>.*?</style>\\s*','',s,count=1,flags=re.S)
+s=re.sub(r'<style>.*?</style>\s*','',s,count=1,flags=re.S)
 theme=Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
 style_tag='<style id="naufalMintDesignSystem">\n'+theme+'\n</style>\n'
 head_pos=s.lower().find('</head>')
