@@ -3037,3 +3037,14 @@ body.nf-home-active{
   radial-gradient(ellipse at 14% 3%,rgba(255,255,255,.48) 0%,rgba(255,255,255,.14) 38%,transparent 66%),
   linear-gradient(155deg,#F3F8F5 0%,#EEF6F1 52%,#E9F3ED 100%)!important;
 }
+
+
+/* MIST MINT — almost-white background with only a whisper of green */
+html,body{
+ background:#F5F8F6!important;
+}
+body.nf-home-active{
+ background:
+  radial-gradient(ellipse at 14% 3%,rgba(255,255,255,.32) 0%,rgba(255,255,255,.10) 42%,transparent 68%),
+  linear-gradient(155deg,#F8FAF9 0%,#F5F9F6 54%,#F1F7F3 100%)!important;
+}
