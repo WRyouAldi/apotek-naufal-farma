@@ -3057,3 +3057,96 @@ body.nf-home-active{
   radial-gradient(ellipse at 14% 3%,rgba(255,255,255,.32) 0%,rgba(255,255,255,.10) 42%,transparent 68%),
   linear-gradient(155deg,#F8FAF9 0%,#F5F9F6 54%,#F1F7F3 100%)!important;
 }
+
+
+/* FINAL ACCENT AUDIT FIXES — visual-only, no feature or interaction changes */
+:root{
+ /* Semantic text colors paired with soft, high-contrast status surfaces */
+ --nf-success:#145A3A;
+ --nf-success-bg:#DDF5E8;
+ --nf-warning:#704900;
+ --nf-warning-bg:#FFF2D3;
+ --nf-danger:#8C2525;
+ --nf-danger-bg:#FCE5E3;
+ --nf-info:#174F78;
+ --nf-info-bg:#E2F2FF;
+}
+
+/* 1) Product list: one consistent Mint primary action, quiet secondary actions,
+      and clearly separate destructive controls. */
+#nfItems .nf-crud-add,
+#nfItems .nf-crud-import-btn,
+#nfItems .nf-crud-save,
+#nfCrudModal .nf-crud-save{
+ background:var(--nf-mint)!important;
+ color:var(--nf-ink)!important;
+ border:1px solid var(--nf-mint-2)!important;
+ box-shadow:none!important;
+}
+#nfItems .nf-edit{
+ background:rgba(185,239,212,.18)!important;
+ color:var(--nf-mint-2)!important;
+ border:1px solid rgba(185,239,212,.42)!important;
+}
+#nfItems .nf-del,
+#nfCrudModal .nf-del,
+.nf-page button.danger,
+.nf-page [data-action="delete"],
+.nf-page [data-action="remove"]{
+ background:var(--nf-danger-bg)!important;
+ color:var(--nf-danger)!important;
+ border:1px solid rgba(140,37,37,.28)!important;
+ box-shadow:none!important;
+}
+
+/* 2) Sync status: use semantic status classes and readable inline-status fallback.
+      Status backgrounds are opaque so text remains legible on dark glass cards. */
+.nf-status-success,
+#nfSync .nf-status-success,
+#nfSync #nfCloudStatus.nf-status-success{
+ background:var(--nf-success-bg)!important;
+ color:var(--nf-success)!important;
+ border:1px solid rgba(20,90,58,.18)!important;
+}
+.nf-status-warning,
+#nfSync .nf-status-warning{
+ background:var(--nf-warning-bg)!important;
+ color:var(--nf-warning)!important;
+ border:1px solid rgba(112,73,0,.18)!important;
+}
+.nf-status-danger,
+#nfSync .nf-status-danger{
+ background:var(--nf-danger-bg)!important;
+ color:var(--nf-danger)!important;
+ border:1px solid rgba(140,37,37,.18)!important;
+}
+.nf-status-info,
+#nfSync .nf-status-info{
+ background:var(--nf-info-bg)!important;
+ color:var(--nf-info)!important;
+ border:1px solid rgba(23,79,120,.18)!important;
+}
+#nfSync #nfCloudStatus[style*="rgb(8, 127, 99)"]{
+ color:var(--nf-success)!important;
+ background:var(--nf-success-bg)!important;
+ border-radius:999px!important;padding:4px 9px!important;
+}
+#nfSync #nfCloudStatus[style*="rgb(178, 59, 59)"]{
+ color:var(--nf-danger)!important;
+ background:var(--nf-danger-bg)!important;
+ border-radius:999px!important;padding:4px 9px!important;
+}
+
+/* 3) Shared semantic badges and status text across all modules. */
+.nf-page .nf-status-success,.nf-page .status-ok{
+ color:var(--nf-success)!important;background:var(--nf-success-bg)!important;
+}
+.nf-page .nf-status-warning{
+ color:var(--nf-warning)!important;background:var(--nf-warning-bg)!important;
+}
+.nf-page .nf-status-danger{
+ color:var(--nf-danger)!important;background:var(--nf-danger-bg)!important;
+}
+.nf-page .nf-status-info{
+ color:var(--nf-info)!important;background:var(--nf-info-bg)!important;
+}
