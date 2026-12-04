@@ -15,13 +15,13 @@
  --nf-muted:#C4E0D2;
  --nf-line:rgba(207,244,222,.30);
  /* Semantic colors */
- --nf-success:#17845B;
- --nf-warning:#F5B942;
- --nf-danger:#FF7777;
- --nf-info:#65BFFF;
- --nf-success-bg:rgba(23,132,91,.14);
- --nf-warning-bg:rgba(245,185,66,.16);
- --nf-info-bg:rgba(101,191,255,.16);
+ --nf-success:#145A3A;
+ --nf-warning:#704900;
+ --nf-danger:#8C2525;
+ --nf-info:#174F78;
+ --nf-success-bg:#DDF5E8;
+ --nf-warning-bg:#FFF2D3;
+ --nf-info-bg:#E2F2FF;
  /* Legacy aliases: keep existing component selectors compatible */
  --nf-green:#B9EFD4;
  --nf-green-2:#D9FFEA;
@@ -43,7 +43,7 @@
  --nf-silver:#105440;
  --nf-cyan:#123F39;
  --nf-amber:#3E351F;
- --nf-danger-bg:rgba(255,119,119,.16);
+ --nf-danger-bg:#FCE5E3;
  --nf-navy:#062B22;
  
  --nf-sub:#C4E0D2;
@@ -3060,17 +3060,7 @@ body.nf-home-active{
 
 
 /* FINAL ACCENT AUDIT FIXES — visual-only, no feature or interaction changes */
-:root{
- /* Semantic text colors paired with soft, high-contrast status surfaces */
- --nf-success:#145A3A;
- --nf-success-bg:#DDF5E8;
- --nf-warning:#704900;
- --nf-warning-bg:#FFF2D3;
- --nf-danger:#8C2525;
- --nf-danger-bg:#FCE5E3;
- --nf-info:#174F78;
- --nf-info-bg:#E2F2FF;
-}
+/* Semantic palette is centralized in the root token block above. */
 
 /* 1) Product list: one consistent Mint primary action, quiet secondary actions,
       and clearly separate destructive controls. */
