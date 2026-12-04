@@ -2935,3 +2935,72 @@ body.nf-home-active #nfHero .nf-hero-cta *{color:#073B2F!important}
  body.nf-home-active #nfHero .nf-hero-copy{margin-top:8px!important}
  body.nf-home-active #nfHome>.stats-grid .stat-card{height:64px!important;min-height:64px!important;max-height:64px!important}
 }
+
+
+/* HERO COPY ABOVE IMAGE — never overlay text on the photo */
+body.nf-home-active #nfHero.nf-hero-page{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:0!important;min-height:0!important;height:auto!important;
+ padding:13px!important;overflow:hidden!important;
+ background:linear-gradient(145deg,#D9FFEA 0%,#B9EFD4 38%,#0D7558 100%)!important;
+ border:1px solid rgba(217,255,234,.8)!important;
+}
+body.nf-home-active #nfHero.nf-hero-page:before,
+body.nf-home-active #nfHero.nf-hero-page:after{
+ content:none!important;display:none!important;background:none!important;
+}
+body.nf-home-active #nfHero .nf-hero-top,
+body.nf-home-active #nfHero .nf-hero-copy{
+ position:relative!important;z-index:1!important;
+}
+body.nf-home-active #nfHero .nf-hero-top{margin-bottom:8px!important}
+body.nf-home-active #nfHero .nf-hero-brand{color:#073B2F!important;text-shadow:none!important}
+body.nf-home-active #nfHero .nf-hero-mark{
+ background:linear-gradient(145deg,#073B2F,#0B5944)!important;color:#D9FFEA!important;
+}
+body.nf-home-active #nfHero .nf-hero-menu{
+ background:rgba(255,255,255,.78)!important;color:#073B2F!important;
+ border:1px solid rgba(7,59,47,.16)!important;
+}
+body.nf-home-active #nfHero .nf-hero-copy{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-areas:"status status" "title cta" "desc cta"!important;
+ align-items:center!important;gap:3px 8px!important;
+ margin:0 0 12px!important;padding:0!important;
+}
+body.nf-home-active #nfHero .nf-hero-status{
+ background:rgba(7,59,47,.10)!important;color:#073B2F!important;
+ border:1px solid rgba(7,59,47,.18)!important;
+}
+body.nf-home-active #nfHero .nf-hero-copy h1{
+ color:#073B2F!important;text-shadow:none!important;
+ font-size:clamp(24px,6.7vw,34px)!important;line-height:1!important;
+}
+body.nf-home-active #nfHero .nf-hero-copy h1 em{
+ color:#087A58!important;text-shadow:none!important;
+}
+body.nf-home-active #nfHero .nf-hero-copy p{
+ color:#164F3D!important;text-shadow:none!important;
+}
+body.nf-home-active #nfHero .nf-hero-cta{
+ background:#073B2F!important;color:#D9FFEA!important;
+ border:1px solid rgba(255,255,255,.75)!important;box-shadow:none!important;
+}
+body.nf-home-active #nfHero .nf-hero-cta *{color:#D9FFEA!important}
+body.nf-home-active #nfHero .nf-hero-image{
+ display:block!important;position:relative!important;flex:0 0 auto!important;
+ width:100%!important;height:clamp(112px,22svh,170px)!important;
+ margin:0!important;border-radius:15px!important;overflow:hidden!important;
+ background-image:
+  linear-gradient(0deg,rgba(3,35,26,.12),rgba(3,35,26,.02)),
+  url("pharmacy-hero.webp")!important;
+ background-size:cover!important;background-position:center 48%!important;
+ background-repeat:no-repeat!important;
+ border:1px solid rgba(255,255,255,.68)!important;
+ box-shadow:0 6px 16px rgba(3,45,34,.16)!important;
+}
+body.nf-home-active #nfHero .nf-hero-bottom{display:none!important}
+@media(max-height:740px){
+ body.nf-home-active #nfHero .nf-hero-image{height:104px!important}
+ body.nf-home-active #nfHero .nf-hero-copy{margin-bottom:8px!important}
+}
