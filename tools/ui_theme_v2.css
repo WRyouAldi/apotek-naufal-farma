@@ -3026,3 +3026,14 @@ body.nf-home-active{
   radial-gradient(ellipse at 14% 4%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.18) 34%,transparent 62%),
   linear-gradient(155deg,#EAF8F1 0%,#E2F4EA 46%,#D7EFE2 100%)!important;
 }
+
+
+/* ULTRA SOFT MINT — near-neutral background, minimal gradient contrast */
+html,body{
+ background:#EEF5F0!important;
+}
+body.nf-home-active{
+ background:
+  radial-gradient(ellipse at 14% 3%,rgba(255,255,255,.48) 0%,rgba(255,255,255,.14) 38%,transparent 66%),
+  linear-gradient(155deg,#F3F8F5 0%,#EEF6F1 52%,#E9F3ED 100%)!important;
+}
