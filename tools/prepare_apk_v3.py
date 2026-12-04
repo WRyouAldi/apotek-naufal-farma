@@ -47,7 +47,7 @@ for style_id in [
     'compactReportV8','mobileReportV10','barcodeV13',
     'sampleUIUXV15','referenceUIUX',
     'naufalPageArchitectureV3','naufalIdentityV4','naufalArchitectureV5Css',
-    'bottomNavStyle','naufalPharmacyThemeV2','naufalLiquidThemeV3',
+    'bottomNavStyle','naufalPharmacyThemeV2','naufalLiquidThemeV3','naufalMintDesignSystem',
 ]:
     s=re.sub(r'<style id="'+style_id+r'">.*?</style>\s*','',s,flags=re.S)
 
