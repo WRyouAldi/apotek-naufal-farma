@@ -144,8 +144,8 @@
     });
     document.body.classList.toggle('nf-hero-active',page==='hero');
     if(nodes.bottom)nodes.bottom.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-    window.scrollTo({top:0,behavior:'smooth'});
-    if(page==='price')setTimeout(()=>document.getElementById('q')?.focus(),120);
+    window.scrollTo({top:0,behavior:'auto'});
+    if(page==='price')setTimeout(()=>document.getElementById('q')?.focus(),0);
     if(page==='items')window.nfCrudRefresh?.();
     if(page==='sync')window.nfCloudSyncInit?.();
     if(page==='report')window.nfReportRefresh?.();

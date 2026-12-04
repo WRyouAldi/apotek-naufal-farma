@@ -1228,3 +1228,75 @@ body:not(.nf-hero-active) .nf-page{animation:nfPageIn .18s ease}
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#104535!important;
  }
 }
+
+
+/* =========================================================
+   NF UI QUALITY LAYER — consolidated tokens and interaction
+   Keep functional navigation instant; reserve motion for feedback.
+   ========================================================= */
+:root{
+ --nf-space-1:4px;--nf-space-2:8px;--nf-space-3:12px;--nf-space-4:16px;
+ --nf-space-5:20px;--nf-space-6:24px;--nf-radius-sm:10px;--nf-radius-md:14px;
+ --nf-radius-lg:20px;--nf-radius-xl:26px;
+ --nf-ease-out:cubic-bezier(.23,1,.32,1);
+ --nf-ease-in-out:cubic-bezier(.77,0,.175,1);
+ --nf-motion-press:140ms;--nf-motion-popover:180ms;--nf-motion-drawer:220ms;
+}
+html{scroll-behavior:auto!important}
+body:not(.nf-hero-active) .nf-page{animation:none!important}
+body:not(.nf-hero-active) button,
+body:not(.nf-hero-active) .quick-btn,
+body:not(.nf-hero-active) .nf-home-tools button{
+ -webkit-tap-highlight-color:transparent;
+ transition:transform var(--nf-motion-press) var(--nf-ease-out),
+ background-color var(--nf-motion-press) ease,
+ border-color var(--nf-motion-press) ease,
+ box-shadow var(--nf-motion-press) ease!important;
+}
+body:not(.nf-hero-active) button:active,
+body:not(.nf-hero-active) .quick-btn:active,
+body:not(.nf-hero-active) .nf-home-tools button:active{transform:scale(.975)!important}
+body:not(.nf-hero-active) button:focus-visible,
+body:not(.nf-hero-active) a:focus-visible,
+body:not(.nf-hero-active) input:focus-visible,
+body:not(.nf-hero-active) select:focus-visible,
+body:not(.nf-hero-active) textarea:focus-visible{
+ outline:2px solid var(--nf-mint)!important;outline-offset:3px!important;
+}
+body:not(.nf-hero-active) .nf-page-head{border-radius:var(--nf-radius-lg)!important}
+body:not(.nf-hero-active) .nf-page-intro{border-radius:var(--nf-radius-md)!important}
+body:not(.nf-hero-active) .nf-glass-nav{
+ padding:6px!important;padding-bottom:max(6px,env(safe-area-inset-bottom))!important;
+}
+body:not(.nf-hero-active) .nf-glass-nav button{min-height:48px!important;min-width:0!important}
+body:not(.nf-hero-active) input,
+body:not(.nf-hero-active) select,
+body:not(.nf-hero-active) textarea{min-height:46px;font:inherit}
+body:not(.nf-hero-active) table{width:100%;border-collapse:collapse}
+body:not(.nf-hero-active) .nf-page table{
+ display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+body:not(.nf-hero-active) td,
+body:not(.nf-hero-active) th{padding:10px 9px!important;white-space:nowrap}
+body:not(.nf-hero-active) .status-ok{color:#9be9bd!important}
+body:not(.nf-hero-active) .status-err{color:#ffb6ad!important}
+@media(hover:hover) and (pointer:fine){
+ body:not(.nf-hero-active) button:hover,
+ body:not(.nf-hero-active) .quick-btn:hover,
+ body:not(.nf-hero-active) .nf-home-tools button:hover{filter:brightness(1.06)}
+}
+@media(max-width:360px){
+ body:not(.nf-hero-active) .nf-glass-nav button{padding:7px 3px!important}
+ body:not(.nf-hero-active) .nf-glass-nav button b{font-size:9px!important}
+ body:not(.nf-hero-active) .nf-glass-nav button span{font-size:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:not(.nf-hero-active) button,
+ body:not(.nf-hero-active) .quick-btn,
+ body:not(.nf-hero-active) .nf-home-tools button{
+  transition:background-color 100ms ease,border-color 100ms ease!important;
+ }
+ body:not(.nf-hero-active) button:active,
+ body:not(.nf-hero-active) .quick-btn:active,
+ body:not(.nf-hero-active) .nf-home-tools button:active{transform:none!important}
+}
