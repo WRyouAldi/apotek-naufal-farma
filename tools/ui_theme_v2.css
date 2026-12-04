@@ -21,7 +21,6 @@
  --nf-info:#65BFFF;
  --nf-success-bg:rgba(52,199,138,.16);
  --nf-warning-bg:rgba(245,185,66,.16);
- --nf-danger-bg:rgba(255,119,119,.16);
  --nf-info-bg:rgba(101,191,255,.16);
  /* Legacy aliases: keep existing component selectors compatible */
  --nf-green:#08785B;
@@ -70,7 +69,6 @@
  --nf-motion-press:140ms;--nf-motion-popover:180ms;--nf-motion-drawer:220ms;
  --nf-app-bg:#062B22;
  --nf-app-shadow:0 14px 34px rgba(0,0,0,.20);
- --nf-cyan:#123F39;
  --nf-danger:#FF7777;
 }
 
@@ -1727,3 +1725,36 @@ body:not(.nf-home-active) .nf-glass-nav button.active b{color:var(--nf-ink)!impo
  body:not(.nf-home-active) #laporanSection,
  body:not(.nf-home-active) .nf-glass-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
+
+/* Module-specific semantic controls: retain warning/destructive meaning */
+body:not(.nf-home-active) button.danger,
+body:not(.nf-home-active) .danger,
+body:not(.nf-home-active) [data-action="delete"],
+body:not(.nf-home-active) [data-action="remove"]{
+ background:var(--nf-danger)!important;color:var(--nf-ink)!important;
+ border:1px solid #FFAAA3!important
+}
+body:not(.nf-home-active) .cart,
+body:not(.nf-home-active) #cartAnchor,
+body:not(.nf-home-active) .history,
+body:not(.nf-home-active) .history-item,
+body:not(.nf-home-active) .itemline,
+body:not(.nf-home-active) .qty{
+ color:var(--nf-white)!important;border-color:var(--nf-panel-line)!important
+}
+body:not(.nf-home-active) .cart,
+body:not(.nf-home-active) #cartAnchor,
+body:not(.nf-home-active) .history{
+ background:var(--nf-forest-2)!important
+}
+body:not(.nf-home-active) .history-item,
+body:not(.nf-home-active) .itemline{background:transparent!important}
+body:not(.nf-home-active) .nf-crud-host .card,
+body:not(.nf-home-active) .nf-sync-host .card,
+body:not(.nf-home-active) #barangKeluarSection .card{
+ background:var(--nf-forest-3)!important;color:var(--nf-white)!important;
+ border-color:var(--nf-panel-line)!important
+}
+body:not(.nf-home-active) .nf-crud-host label,
+body:not(.nf-home-active) .nf-sync-host label,
+body:not(.nf-home-active) #barangKeluarSection label{color:var(--nf-muted)!important}
