@@ -3140,3 +3140,161 @@ body.nf-home-active{
 .nf-page .nf-status-info{
  color:var(--nf-info)!important;background:var(--nf-info-bg)!important;
 }
+
+
+/* REFERENCE MATCH — Mint pharmacy dashboard composition */
+body.nf-home-active{background:linear-gradient(155deg,#F3FBF7 0%,#E6F7EF 48%,#DDF3E8 100%)!important;color:#073B2F!important}
+body.nf-home-active>.wrap{max-width:760px!important;padding:12px 14px calc(90px + env(safe-area-inset-bottom))!important}
+body.nf-home-active #nfHome{display:flex!important;flex-direction:column!important;gap:12px!important}
+body.nf-home-active #nfHero.nf-hero-page{
+ order:1!important;display:flex!important;flex-direction:column!important;gap:12px!important;
+ min-height:0!important;height:auto!important;padding:14px!important;overflow:hidden!important;
+ border-radius:28px!important;border:1px solid rgba(7,59,47,.10)!important;
+ background:linear-gradient(145deg,#F4FFF9 0%,#E2F7EC 100%)!important;
+ box-shadow:0 10px 28px rgba(7,59,47,.10),inset 0 1px 0 #fff!important;
+}
+body.nf-home-active #nfHero:before,body.nf-home-active #nfHero:after{display:none!important;content:none!important}
+body.nf-home-active #nfHero .nf-hero-top{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ min-height:62px!important;margin:0!important;padding:2px 2px 10px!important;
+ border-bottom:1px solid rgba(7,59,47,.10)!important;
+}
+body.nf-home-active #nfHero .nf-hero-brand{
+ display:flex!important;align-items:center!important;gap:11px!important;
+ color:#073B2F!important;font-size:clamp(17px,4.6vw,23px)!important;
+ font-weight:800!important;letter-spacing:.01em!important;text-shadow:none!important;
+}
+body.nf-home-active #nfHero .nf-hero-mark{
+ display:grid!important;place-items:center!important;width:54px!important;height:54px!important;
+ border-radius:18px!important;background:linear-gradient(145deg,#B9EFD4,#D9FFEA)!important;
+ color:#073B2F!important;box-shadow:0 4px 12px rgba(7,59,47,.10)!important;
+}
+body.nf-home-active #nfHero .nf-hero-mark svg{width:32px!important;height:32px!important}
+body.nf-home-active #nfHero .nf-hero-menu{
+ width:48px!important;height:48px!important;border-radius:16px!important;
+ background:#FFFFFF!important;color:#073B2F!important;border:1px solid rgba(7,59,47,.10)!important;
+ box-shadow:0 4px 12px rgba(7,59,47,.08)!important;
+}
+body.nf-home-active #nfHero>.stats-grid{
+ order:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:9px!important;margin:0!important;padding:0!important;background:transparent!important;
+}
+body.nf-home-active #nfHero .stat-card{
+ min-width:0!important;min-height:82px!important;height:auto!important;max-height:none!important;
+ display:flex!important;align-items:center!important;gap:9px!important;padding:11px!important;
+ border-radius:20px!important;background:rgba(255,255,255,.82)!important;
+ border:1px solid rgba(7,59,47,.09)!important;box-shadow:0 4px 12px rgba(7,59,47,.07)!important;
+ color:#073B2F!important;
+}
+body.nf-home-active #nfHero .stat-icon{
+ flex:0 0 38px!important;width:38px!important;height:38px!important;display:grid!important;
+ place-items:center!important;border-radius:14px!important;background:#D9FFEA!important;
+ color:#0B5944!important;font-size:19px!important;
+}
+body.nf-home-active #nfHero .stat-card small{display:block!important;color:#41685A!important;font-size:11px!important}
+body.nf-home-active #nfHero .stat-card b{display:block!important;color:#073B2F!important;font-size:17px!important;line-height:1.15!important}
+body.nf-home-active #nfHero .stat-card em{display:block!important;color:#668477!important;font-size:10px!important;font-style:normal!important}
+body.nf-home-active #nfHero .nf-hero-copy{
+ order:3!important;display:block!important;margin:2px 0 0!important;padding:0 2px!important;
+}
+body.nf-home-active #nfHero .nf-hero-copy h1{
+ color:#073B2F!important;font-size:clamp(29px,8vw,42px)!important;line-height:.98!important;
+ letter-spacing:-.045em!important;text-shadow:none!important;margin:0 0 9px!important;
+}
+body.nf-home-active #nfHero .nf-hero-copy h1 em{
+ display:inline!important;color:#36B98A!important;font-style:normal!important;text-shadow:none!important;
+}
+body.nf-home-active #nfHero .nf-hero-copy p{
+ color:#244F40!important;font-size:14px!important;line-height:1.4!important;
+ margin:0 0 12px!important;text-shadow:none!important;
+}
+body.nf-home-active #nfHero .nf-hero-cta{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;width:auto!important;min-width:148px!important;min-height:48px!important;
+ padding:0 18px!important;border-radius:999px!important;
+ background:linear-gradient(135deg,#B9EFD4,#D9FFEA)!important;color:#073B2F!important;
+ border:1px solid rgba(7,59,47,.10)!important;box-shadow:0 5px 14px rgba(7,59,47,.10)!important;
+}
+body.nf-home-active #nfHero .nf-hero-cta *{color:#073B2F!important}
+body.nf-home-active #nfHero .nf-hero-image{
+ order:4!important;display:block!important;position:relative!important;width:100%!important;
+ height:clamp(120px,24svh,190px)!important;margin:0!important;border-radius:20px!important;
+ overflow:hidden!important;background-image:linear-gradient(90deg,rgba(217,255,234,.06),rgba(7,59,47,.06)),url("pharmacy-hero.webp")!important;
+ background-size:cover!important;background-position:center 52%!important;
+ border:1px solid rgba(7,59,47,.08)!important;box-shadow:0 6px 18px rgba(7,59,47,.10)!important;
+}
+body.nf-home-active #nfHero .nf-hero-bottom{display:none!important}
+body.nf-home-active #nfHome>.nf-more-link{
+ order:2!important;display:block!important;margin:0!important;padding:16px!important;
+ border-radius:24px!important;background:linear-gradient(145deg,#0B5944,#073B2F)!important;
+ border:1px solid rgba(185,239,212,.32)!important;box-shadow:0 9px 22px rgba(7,59,47,.14)!important;
+}
+body.nf-home-active #nfHome .nf-home-tools-title{text-align:left!important;margin:0 0 12px!important}
+body.nf-home-active #nfHome .nf-home-tools-title b{
+ color:#D9FFEA!important;font-size:13px!important;letter-spacing:.09em!important;
+}
+body.nf-home-active #nfHome .nf-home-tools-title small{
+ display:block!important;color:#D3EDE0!important;font-size:11px!important;margin-top:4px!important;
+}
+body.nf-home-active #nfHome .nf-home-tools{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
+}
+body.nf-home-active #nfHome .nf-home-tools button{
+ min-width:0!important;min-height:72px!important;padding:11px!important;border-radius:18px!important;
+ display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;column-gap:8px!important;align-content:center!important;
+ text-align:left!important;background:#D9FFEA!important;color:#073B2F!important;
+ border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 3px 10px rgba(0,0,0,.08)!important;
+}
+body.nf-home-active #nfHome .nf-home-tools button span{
+ grid-row:1/3!important;align-self:center!important;display:grid!important;place-items:center!important;
+ width:32px!important;height:32px!important;border-radius:11px!important;
+ background:#B9EFD4!important;color:#073B2F!important;
+}
+body.nf-home-active #nfHome .nf-home-tools button b{color:#073B2F!important;font-size:12px!important}
+body.nf-home-active #nfHome .nf-home-tools button small{color:#42695A!important;font-size:10px!important}
+body.nf-home-active #nfHome>.quick-section{order:3!important;margin:0!important;padding:0!important}
+body.nf-home-active #nfHome .quick-section .section-head{display:flex!important;align-items:center!important;margin:2px 2px 10px!important}
+body.nf-home-active #nfHome .quick-section .section-head h3{
+ color:#073B2F!important;font-size:21px!important;font-weight:800!important;margin:0!important;
+}
+body.nf-home-active #nfHome .quick-section .section-head span{color:#527565!important;font-size:12px!important}
+body.nf-home-active #nfHome .quick-section .quick-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(76px,auto)!important;gap:9px!important;
+}
+body.nf-home-active #nfHome .quick-btn{
+ min-width:0!important;width:100%!important;min-height:76px!important;height:auto!important;max-height:none!important;
+ display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;align-content:center!important;align-items:center!important;
+ column-gap:9px!important;padding:11px!important;border-radius:19px!important;text-align:left!important;
+ background:linear-gradient(145deg,#FFFFFF,#E8F8F0)!important;color:#073B2F!important;
+ border:1px solid rgba(7,59,47,.09)!important;box-shadow:0 4px 13px rgba(7,59,47,.08)!important;
+}
+body.nf-home-active #nfHome .quick-btn span{
+ grid-row:1/3!important;display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+ border-radius:13px!important;background:#D9FFEA!important;color:#0B5944!important;font-size:18px!important;
+}
+body.nf-home-active #nfHome .quick-btn b{color:#073B2F!important;font-size:12px!important;line-height:1.15!important}
+body.nf-home-active #nfHome .quick-btn small{color:#567768!important;font-size:10px!important;line-height:1.2!important}
+body.nf-home-active #nfHome .quick-btn:last-child{grid-column:1/-1!important}
+body.nf-home-active #nfHome .quick-btn:active,
+body.nf-home-active #nfHome .nf-home-tools button:active{transform:scale(.985)!important}
+body.nf-home-active #bottomNavV15.nf-glass-nav{
+ background:rgba(245,255,249,.96)!important;border:1px solid rgba(7,59,47,.12)!important;
+ box-shadow:0 -5px 20px rgba(7,59,47,.10)!important;backdrop-filter:blur(14px)!important;
+}
+body.nf-home-active #bottomNavV15.nf-glass-nav button{color:#547466!important}
+body.nf-home-active #bottomNavV15.nf-glass-nav button.active{
+ background:linear-gradient(135deg,#D9FFEA,#B9EFD4)!important;color:#073B2F!important;
+}
+body.nf-home-active #nfHome .welcome-card{display:none!important}
+@media(max-width:380px){
+ body.nf-home-active>.wrap{padding-left:10px!important;padding-right:10px!important}
+ body.nf-home-active #nfHero.nf-hero-page{padding:11px!important;gap:10px!important}
+ body.nf-home-active #nfHero .stat-card{padding:9px!important;gap:7px!important}
+ body.nf-home-active #nfHome .quick-btn{padding:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.nf-home-active #nfHome .quick-btn,body.nf-home-active #nfHome .nf-home-tools button{transform:none!important}
+}

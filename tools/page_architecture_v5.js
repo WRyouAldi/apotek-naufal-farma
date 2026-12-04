@@ -64,6 +64,9 @@
   // Hero is the opening section of the home page, not a separate route.
   // Compact single-screen home: the Hero is the dashboard masthead, not a separate scroll section.
   hero.querySelector('.nf-hero-cta').innerHTML='<span class="nf-cta-grid">⌕</span><b>Cek Harga</b><span class="nf-cta-arrow">→</span>';
+  hero.querySelector('.nf-hero-status')?.remove();
+  const heroTop=hero.querySelector('.nf-hero-top');
+  if(heroTop&&stats)heroTop.after(stats);
   hero.querySelector('.nf-hero-cta').onclick=()=>window.nfGo('price');
   hero.querySelector('.nf-hero-scroll')?.remove();
   const menuButton=hero.querySelector('.nf-hero-menu'),drawer=hero.querySelector('.nf-hero-drawer');
@@ -78,7 +81,7 @@
 
   const home=document.createElement('section'); home.id='nfHome'; home.className='nf-page';
   welcome.id='nfDashboardStart';
-  home.append(stats,hero,welcome,quick);
+  home.append(hero,quick);
   const outShortcut=document.createElement('button');
   outShortcut.type='button';outShortcut.className='quick-btn';outShortcut.innerHTML='<span>↗</span><b>Barang Keluar</b><small>Rusak, kedaluwarsa, internal</small>';
   outShortcut.addEventListener('click',()=>window.nfGo('out'));
