@@ -61,12 +61,10 @@
       <button data-hero-page="items">Daftar Item</button><button data-hero-page="report">Laporan</button>
     </div>`;
   // Hero is the opening section of the home page, not a separate route.
-  const revealDashboard=()=>{
-    const target=document.getElementById('nfDashboardStart');
-    if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  };
-  hero.querySelector('.nf-hero-cta').onclick=revealDashboard;
-  hero.querySelector('.nf-hero-scroll').onclick=revealDashboard;
+  // Compact single-screen home: the Hero is the dashboard masthead, not a separate scroll section.
+  hero.querySelector('.nf-hero-cta').innerHTML='<span class="nf-cta-grid">⌕</span><b>Cek Harga</b><span class="nf-cta-arrow">→</span>';
+  hero.querySelector('.nf-hero-cta').onclick=()=>window.nfGo('price');
+  hero.querySelector('.nf-hero-scroll')?.remove();
   const menuButton=hero.querySelector('.nf-hero-menu'),drawer=hero.querySelector('.nf-hero-drawer');
   menuButton.onclick=()=>{const open=drawer.hidden;drawer.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';};
   drawer.querySelectorAll('[data-hero-page]').forEach(b=>b.onclick=()=>{drawer.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';window.nfGo(b.dataset.heroPage);});
