@@ -138,7 +138,19 @@ jobs:
           missing_features = [item for item in feature_guards if item not in nav_js]
           if missing_features:
               raise SystemExit('Feature navigation hook missing: ' + ', '.join(missing_features))
-          print('Static UI/feature regression passed; one canonical stylesheet and navigation routes confirmed')
+          premium_js = Path('tools/dashboard_enhancements_v1.js').read_text(encoding='utf-8')
+          premium_required = [
+              'nfInsights', 'listLowStock', 'naufal_farma_theme',
+              'naufal_farma_stock_threshold', 'prefers-color-scheme',
+              'nf-smart-shortcut', 'nf-stock-alert', 'data-theme-toggle',
+              'Android.listSales(500)', 'Android.productCount()'
+          ]
+          missing_premium = [item for item in premium_required if item not in premium_js]
+          if missing_premium:
+              raise SystemExit('Premium dashboard regression: missing ' + ', '.join(missing_premium))
+          if "fun listLowStock(limit: Int, fallbackMinimum: Double)" not in Path('app/src/main/java/com/naufalfarma/apotek/MainActivity.kt').read_text(encoding='utf-8'):
+              raise SystemExit('Native low-stock read API missing')
+          print('Static UI/feature regression passed; single CSS, navigation and Premium Glass dashboard confirmed')
           PY
 
 
