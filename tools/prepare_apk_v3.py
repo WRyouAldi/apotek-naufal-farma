@@ -35,6 +35,7 @@ modules=[
     ('databaseManagerV1',Path('tools/database_manager_v1.js')),
     ('reportUiV2',Path('tools/report_ui_v2.js')),
     ('naufalPageArchitectureV5',Path('tools/page_architecture_v5.js')),
+    ('dashboardEnhancementsV1',Path('tools/dashboard_enhancements_v1.js')),
     ('transactionPrintV1',Path('tools/transaction_print_v1.js')),
     ('githubCloudSyncV1',Path('tools/github_cloud_sync.js')),
 ]
