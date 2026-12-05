@@ -76,6 +76,7 @@ jobs:
       - name: Static UI and feature syntax regression
         run: |
           node --check tools/page_architecture_v5.js
+          node --check tools/dashboard_enhancements_v1.js
           node --check tools/barang_keluar_v3.js
           node --check tools/daftar_item_crud.js
           node --check tools/database_manager_v1.js
@@ -106,9 +107,60 @@ jobs:
           if audit.styles != ['naufalMintDesignSystem']:
               raise SystemExit(f'Legacy CSS remains in generated APK: {audit.styles}')
           css = Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
-          if css.count('Hero + dashboard integration refinement') != 1:
-              raise SystemExit('Hero theme injection marker is missing or duplicated')
-          print('Static UI/feature regression passed; one canonical stylesheet confirmed')
+          if css.count('PREMIUM GLASS 2.0') != 1:
+              raise SystemExit('Premium Glass 2.0 theme marker is missing or duplicated')
+          nav_js = Path('tools/page_architecture_v5.js').read_text(encoding='utf-8')
+          nav_css = Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
+          nav_required = [
+              'aria-controls="nfMoreDrawer"', 'aria-label="Menu lainnya"',
+              'nf-drawer-heading', 'const closeDrawer=', "e.key==='Escape'",
+              "page==='items'||page==='sync'", "b.setAttribute('aria-current','page')",
+              "window.nfGo=function(page)", "window.focusCart=function()",
+              "window.focusReport=function()", "window.focusOut=function()",
+              "window.focusItems=function()", "window.focusSync=function()"
+          ]
+          missing_nav = [item for item in nav_required if item not in nav_js]
+          if missing_nav:
+              raise SystemExit('Navigation regression: missing ' + ', '.join(missing_nav))
+          style_required = [
+              'html[data-theme="dark"]', '.nf-drawer-heading', '.nf-hero-drawer button.active',
+              '.nf-glass-nav button[aria-current="page"]',
+              'white-space:normal;text-align:center', 'height:72px',
+              'calc(116px + env(safe-area-inset-bottom))'
+          ]
+          missing_style = [item for item in style_required if item not in nav_css]
+          if missing_style:
+              raise SystemExit('Navigation style regression: missing ' + ', '.join(missing_style))
+          feature_guards = [
+              "if(page==='price')setTimeout", "if(page==='items')window.nfCrudRefresh",
+              "if(page==='sync')window.nfCloudSyncInit", "if(page==='report')window.nfReportRefresh",
+              "if(scan && window.Android?.scanBarcode)", "window.nfGo('transaction')"
+          ]
+          missing_features = [item for item in feature_guards if item not in nav_js]
+          if missing_features:
+              raise SystemExit('Feature navigation hook missing: ' + ', '.join(missing_features))
+          premium_js = Path('tools/dashboard_enhancements_v1.js').read_text(encoding='utf-8')
+          premium_required = [
+              'nfInsights', 'listLowStock', 'naufal_farma_theme',
+              'naufal_farma_stock_threshold', 'prefers-color-scheme',
+              'nf-smart-shortcut', 'nf-stock-alert', 'data-theme-toggle',
+              'Android.dashboardSummary(threshold())'
+          ]
+          missing_premium = [item for item in premium_required if item not in premium_js]
+          if missing_premium:
+              raise SystemExit('Premium dashboard regression: missing ' + ', '.join(missing_premium))
+          native_source = Path('app/src/main/java/com/naufalfarma/apotek/MainActivity.kt').read_text(encoding='utf-8')
+          if "fun listLowStock(limit: Int, fallbackMinimum: Double)" not in native_source:
+              raise SystemExit('Native low-stock read API missing')
+          if "fun dashboardSummary(fallbackMinimum: Double): String" not in native_source:
+              raise SystemExit('Native dashboard summary API missing')
+          if "fun productCount(): Int = productDb.count()" not in native_source:
+              raise SystemExit('Native product count API missing')
+          if 'SQLiteOpenHelper(context, "naufal_products.db", null, 4)' not in native_source:
+              raise SystemExit('Database schema version changed unexpectedly')
+          if 'SELECT id,code,name,stok,min_stok,satuan,rak FROM products' not in native_source:
+              raise SystemExit('Low-stock widget must use the existing local products table')
+          print('Static UI/feature regression passed; single CSS, navigation and Premium Glass dashboard confirmed')
           PY
 
 

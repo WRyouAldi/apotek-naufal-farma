@@ -196,6 +196,12 @@ class MainActivity : Activity() {
         fun listOutflows(limit: Int): String = productDb.listOutflows(limit.coerceIn(1, 100))
 
         @JavascriptInterface
+        fun listLowStock(limit: Int, fallbackMinimum: Double): String = productDb.listLowStock(limit.coerceIn(1, 100), fallbackMinimum.coerceIn(0.0, 1000000.0))
+
+        @JavascriptInterface
+        fun dashboardSummary(fallbackMinimum: Double): String = productDb.dashboardSummary(fallbackMinimum.coerceIn(0.0, 1000000.0))
+
+        @JavascriptInterface
         fun productCount(): Int = productDb.count()
 
         @JavascriptInterface
@@ -358,6 +364,44 @@ class MainActivity : Activity() {
             if (!cols.contains("status")) db.execSQL("ALTER TABLE products ADD COLUMN status TEXT")
         }
         fun count(): Int = readableDatabase.rawQuery("SELECT COUNT(*) FROM products", null).use { if (it.moveToFirst()) it.getInt(0) else 0 }
+
+        // Read-only daily totals based on the device's local calendar day.
+        fun dashboardSummary(fallbackMinimum: Double): String {
+            val cal = java.util.Calendar.getInstance()
+            cal.set(java.util.Calendar.HOUR_OF_DAY, 0)
+            cal.set(java.util.Calendar.MINUTE, 0)
+            cal.set(java.util.Calendar.SECOND, 0)
+            cal.set(java.util.Calendar.MILLISECOND, 0)
+            val start = cal.timeInMillis
+            cal.add(java.util.Calendar.DAY_OF_MONTH, 1)
+            val end = cal.timeInMillis
+            val db = readableDatabase
+            val sales = db.rawQuery("SELECT COUNT(*), COALESCE(SUM(total),0) FROM sales_transactions WHERE created_at>=? AND created_at<?", arrayOf(start.toString(), end.toString())).use { c ->
+                if (c.moveToFirst()) JSONObject().put("count", c.getInt(0)).put("total", c.getLong(1)) else JSONObject().put("count", 0).put("total", 0)
+            }
+            val outflows = db.rawQuery("SELECT COUNT(*), COALESCE(SUM(total),0) FROM stock_outflows WHERE created_at>=? AND created_at<?", arrayOf(start.toString(), end.toString())).use { c ->
+                if (c.moveToFirst()) JSONObject().put("count", c.getInt(0)).put("total", c.getLong(1)) else JSONObject().put("count", 0).put("total", 0)
+            }
+            val lowStockCount = db.rawQuery("SELECT COUNT(*) FROM products WHERE stok <= CASE WHEN min_stok > 0 THEN min_stok ELSE ? END", arrayOf(fallbackMinimum.toString())).use { c -> if (c.moveToFirst()) c.getInt(0) else 0 }
+            return JSONObject().put("products", count()).put("sales", sales).put("outflows", outflows).put("lowStockCount", lowStockCount).toString()
+        }
+
+        // Read-only dashboard query. Uses each product's configured min_stok;
+        // when unset, the user's local fallback threshold is applied.
+        fun listLowStock(limit: Int, fallbackMinimum: Double): String {
+            val out = JSONArray()
+            readableDatabase.rawQuery(
+                "SELECT id,code,name,stok,min_stok,satuan,rak FROM products WHERE stok <= CASE WHEN min_stok > 0 THEN min_stok ELSE ? END ORDER BY CASE WHEN stok <= 0 THEN 0 ELSE 1 END, stok ASC, name ASC LIMIT ?",
+                arrayOf(fallbackMinimum.toString(), limit.toString())
+            ).use { c ->
+                while (c.moveToNext()) out.put(JSONObject()
+                    .put("id", c.getLong(0)).put("code", c.getString(1) ?: "")
+                    .put("name", c.getString(2) ?: "").put("stok", c.getDouble(3))
+                    .put("minStok", c.getDouble(4)).put("satuan", c.getString(5) ?: "")
+                    .put("rak", c.getString(6) ?: ""))
+            }
+            return out.toString()
+        }
 
         fun exportAll(): String {
             val db = readableDatabase

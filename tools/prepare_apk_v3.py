@@ -25,7 +25,7 @@ if 'window.Android.saveReport(filename, xls' not in s:
     marker='    const blob=new Blob([xls],{type:"application/vnd.ms-excel;charset=utf-8"});'
     if marker in s: s=s.replace(marker,nd+marker,1)
 
-for script_id in ['barangKeluarV3','barangKeluarV2','daftarItemCrudV1','databaseManagerV1','reportUiV2','naufalPageArchitectureV4','naufalPageArchitectureV5','transactionPrintV1']:
+for script_id in ['barangKeluarV3','barangKeluarV2','daftarItemCrudV1','databaseManagerV1','reportUiV2','naufalPageArchitectureV4','naufalPageArchitectureV5','dashboardEnhancementsV1','transactionPrintV1']:
     s=re.sub(r'<script id="'+script_id+r'">.*?</script>\s*','',s,flags=re.S)
 s=re.sub(r'<script id="naufalPageArchitectureV3">.*?</script>\s*','',s,flags=re.S)
 s=re.sub(r'<script id="naufalLiquidLayoutFix">.*?</script>\s*','',s,flags=re.S)
@@ -35,6 +35,7 @@ modules=[
     ('databaseManagerV1',Path('tools/database_manager_v1.js')),
     ('reportUiV2',Path('tools/report_ui_v2.js')),
     ('naufalPageArchitectureV5',Path('tools/page_architecture_v5.js')),
+    ('dashboardEnhancementsV1',Path('tools/dashboard_enhancements_v1.js')),
     ('transactionPrintV1',Path('tools/transaction_print_v1.js')),
     ('githubCloudSyncV1',Path('tools/github_cloud_sync.js')),
 ]

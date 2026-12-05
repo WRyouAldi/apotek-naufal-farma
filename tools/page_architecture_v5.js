@@ -39,7 +39,7 @@
         <span class="nf-hero-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 2h8v10h10v8H20v10h-8V20H2v-8h10V2Z" fill="currentColor"/><path d="M15 19c3-7 8-10 13-11-1 7-5 13-13 15-3 1-6 0-7-2 2 0 5-1 7-2Z" fill="#D7F7E5"/></svg></span>
         <span>NAUFAL FARMA</span>
       </a>
-      <button class="nf-hero-menu" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <button class="nf-hero-menu" type="button" aria-label="Buka menu lainnya" aria-controls="nfMoreDrawer" aria-expanded="false">☰</button>
     </div>
     <div class="nf-hero-copy">
       <div class="nf-hero-status"><span>⌁</span><span>Offline System</span><i></i></div>
@@ -56,11 +56,12 @@
       </div>
       <button class="nf-hero-scroll" type="button"><span>↓</span><small>SCROLL TO EXPLORE</small></button>
     </div>
-    <div class="nf-hero-drawer" hidden>
-      <button data-hero-page="home">Dashboard</button><button data-hero-page="price">Cek Harga</button>
-      <button data-hero-page="transaction">Transaksi</button><button data-hero-page="out">Barang Keluar</button>
-      <button data-hero-page="items">▤ &nbsp; Daftar Item</button><button data-hero-page="sync">↻ &nbsp; Sync Data</button><button data-hero-page="report">▥ &nbsp; Laporan</button>
-    </div>`;
+    <nav class="nf-hero-drawer" id="nfMoreDrawer" aria-label="Menu lainnya" hidden>
+      <div class="nf-drawer-heading"><strong>Menu Lainnya</strong><small>Fitur pengelolaan apotek</small></div>
+      <button type="button" data-hero-page="home">Dashboard</button><button type="button" data-hero-page="price">Cek Harga</button>
+      <button type="button" data-hero-page="transaction">Transaksi</button><button type="button" data-hero-page="out">Barang Keluar</button>
+      <button type="button" data-hero-page="items">▤ &nbsp; Daftar Item</button><button type="button" data-hero-page="sync">↻ &nbsp; Sync Data</button><button type="button" data-hero-page="report">▥ &nbsp; Laporan</button><button type="button" data-theme-toggle aria-pressed="false">◐ &nbsp; Mode Gelap</button>
+    </nav>`;
   // Hero is the opening section of the home page, not a separate route.
   // Keep the full Hero identity and make its primary action reveal the real dashboard shortcuts.
   const dashboardCta=hero.querySelector('.nf-hero-cta');
@@ -68,11 +69,13 @@
   dashboardCta.setAttribute('aria-label','Jelajahi menu dashboard');
   const heroTop=hero.querySelector('.nf-hero-top');
   if(heroTop&&stats)heroTop.after(stats);
-  dashboardCta.onclick=()=>document.getElementById('nfDashboardActions')?.scrollIntoView({behavior:'smooth',block:'start'});
+  dashboardCta.onclick=()=> (document.getElementById('nfInsights')||document.getElementById('nfDashboardActions'))?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   hero.querySelector('.nf-hero-scroll')?.remove();
   const menuButton=hero.querySelector('.nf-hero-menu'),drawer=hero.querySelector('.nf-hero-drawer');
+  const closeDrawer=()=>{drawer.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';};
   menuButton.onclick=()=>{const open=drawer.hidden;drawer.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';};
-  drawer.querySelectorAll('[data-hero-page]').forEach(b=>b.onclick=()=>{drawer.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';window.nfGo(b.dataset.heroPage);});
+  drawer.querySelectorAll('[data-hero-page]').forEach(b=>b.onclick=()=>window.nfGo(b.dataset.heroPage));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden){closeDrawer();menuButton.focus();}});
   try{
     const count=window.Android&&typeof window.Android.productCount==='function'?Number(window.Android.productCount()):0;
     hero.querySelector('[data-hero-products]').textContent=count>0?count.toLocaleString('id-ID')+'+':'Database Offline';
@@ -152,7 +155,19 @@
       if(el)el.classList.toggle('nf-active',key===page);
     });
     document.body.classList.toggle('nf-home-active',page==='home');
-    if(nodes.bottom)nodes.bottom.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+    closeDrawer();
+    if(nodes.bottom)nodes.bottom.querySelectorAll('button').forEach(b=>{
+      const active=b.dataset.page===page;
+      b.classList.toggle('active',active);
+      if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    });
+    drawer.querySelectorAll('[data-hero-page]').forEach(b=>{
+      const active=b.dataset.heroPage===page;
+      b.classList.toggle('active',active);
+      if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    });
+    menuButton.classList.toggle('nf-menu-page-active',page==='items'||page==='sync');
+    menuButton.setAttribute('aria-label',page==='items'?'Menu lainnya, halaman Daftar Item':page==='sync'?'Menu lainnya, halaman Sync Data':'Buka menu lainnya');
     window.scrollTo({top:0,behavior:'auto'});
     if(page==='price')setTimeout(()=>document.getElementById('q')?.focus(),0);
     if(page==='items')window.nfCrudRefresh?.();
