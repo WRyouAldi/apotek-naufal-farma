@@ -199,7 +199,7 @@ class MainActivity : Activity() {
         fun listLowStock(limit: Int, fallbackMinimum: Double): String = productDb.listLowStock(limit.coerceIn(1, 100), fallbackMinimum.coerceIn(0.0, 1000000.0))
 
         @JavascriptInterface
-        fun dashboardSummary(): String = productDb.dashboardSummary()
+        fun dashboardSummary(fallbackMinimum: Double): String = productDb.dashboardSummary(fallbackMinimum.coerceIn(0.0, 1000000.0))
 
         @JavascriptInterface
         fun productCount(): Int = productDb.count()
@@ -366,7 +366,7 @@ class MainActivity : Activity() {
         fun count(): Int = readableDatabase.rawQuery("SELECT COUNT(*) FROM products", null).use { if (it.moveToFirst()) it.getInt(0) else 0 }
 
         // Read-only daily totals based on the device's local calendar day.
-        fun dashboardSummary(): String {
+        fun dashboardSummary(fallbackMinimum: Double): String {
             val cal = java.util.Calendar.getInstance()
             cal.set(java.util.Calendar.HOUR_OF_DAY, 0)
             cal.set(java.util.Calendar.MINUTE, 0)
@@ -382,7 +382,8 @@ class MainActivity : Activity() {
             val outflows = db.rawQuery("SELECT COUNT(*), COALESCE(SUM(total),0) FROM stock_outflows WHERE created_at>=? AND created_at<?", arrayOf(start.toString(), end.toString())).use { c ->
                 if (c.moveToFirst()) JSONObject().put("count", c.getInt(0)).put("total", c.getLong(1)) else JSONObject().put("count", 0).put("total", 0)
             }
-            return JSONObject().put("products", count()).put("sales", sales).put("outflows", outflows).toString()
+            val lowStockCount = db.rawQuery("SELECT COUNT(*) FROM products WHERE stok <= CASE WHEN min_stok > 0 THEN min_stok ELSE ? END", arrayOf(fallbackMinimum.toString())).use { c -> if (c.moveToFirst()) c.getInt(0) else 0 }
+            return JSONObject().put("products", count()).put("sales", sales).put("outflows", outflows).put("lowStockCount", lowStockCount).toString()
         }
 
         // Read-only dashboard query. Uses each product's configured min_stok;
