@@ -1,4 +1,5 @@
 from pathlib import Path
+from html.parser import HTMLParser
 import base64, json, re, zlib
 
 p=Path('app/src/main/assets/index.html')
@@ -59,4 +60,22 @@ head_pos=s.lower().find('</head>')
 if head_pos<0: raise SystemExit('index.html: </head> not found')
 s=s[:head_pos]+style_tag+s[head_pos:]
 p.write_text(s,encoding='utf-8')
+
+# Enforce one stylesheet in the generated WebView document. HTMLParser treats
+# script bodies as raw text, so report/print template strings are not mistaken
+# for live document stylesheets.
+class StylesheetAudit(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.styles=[]
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == 'style':
+            self.styles.append(dict(attrs).get('id',''))
+
+audit=StylesheetAudit()
+audit.feed(s)
+if audit.styles != ['naufalMintDesignSystem']:
+    raise SystemExit(f'CSS consolidation failed: expected one canonical stylesheet, got {audit.styles}')
+print('CSS audit passed: one canonical stylesheet; legacy styles removed')
+
 print('Prepared APK HTML with database manager, consolidated UI V3, transaction printing, and mobile layout normalization')
