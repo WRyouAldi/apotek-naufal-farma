@@ -60,7 +60,7 @@
       <div class="nf-drawer-heading"><strong>Menu Lainnya</strong><small>Fitur pengelolaan apotek</small></div>
       <button type="button" data-hero-page="home">Dashboard</button><button type="button" data-hero-page="price">Cek Harga</button>
       <button type="button" data-hero-page="transaction">Transaksi</button><button type="button" data-hero-page="out">Barang Keluar</button>
-      <button type="button" data-hero-page="items">▤ &nbsp; Daftar Item</button><button type="button" data-hero-page="sync">↻ &nbsp; Sync Data</button><button type="button" data-hero-page="report">▥ &nbsp; Laporan</button>
+      <button type="button" data-hero-page="items">▤ &nbsp; Daftar Item</button><button type="button" data-hero-page="sync">↻ &nbsp; Sync Data</button><button type="button" data-hero-page="report">▥ &nbsp; Laporan</button><button type="button" data-theme-toggle aria-pressed="false">◐ &nbsp; Mode Gelap</button>
     </nav>`;
   // Hero is the opening section of the home page, not a separate route.
   // Keep the full Hero identity and make its primary action reveal the real dashboard shortcuts.
