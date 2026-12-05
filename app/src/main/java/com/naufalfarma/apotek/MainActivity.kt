@@ -196,6 +196,9 @@ class MainActivity : Activity() {
         fun listOutflows(limit: Int): String = productDb.listOutflows(limit.coerceIn(1, 100))
 
         @JavascriptInterface
+        fun listLowStock(limit: Int, fallbackMinimum: Double): String = productDb.listLowStock(limit.coerceIn(1, 100), fallbackMinimum.coerceIn(0.0, 1000000.0))
+
+        @JavascriptInterface
         fun productCount(): Int = productDb.count()
 
         @JavascriptInterface
@@ -358,6 +361,23 @@ class MainActivity : Activity() {
             if (!cols.contains("status")) db.execSQL("ALTER TABLE products ADD COLUMN status TEXT")
         }
         fun count(): Int = readableDatabase.rawQuery("SELECT COUNT(*) FROM products", null).use { if (it.moveToFirst()) it.getInt(0) else 0 }
+
+        // Read-only dashboard query. Uses each product's configured min_stok;
+        // when unset, the user's local fallback threshold is applied.
+        fun listLowStock(limit: Int, fallbackMinimum: Double): String {
+            val out = JSONArray()
+            readableDatabase.rawQuery(
+                "SELECT id,code,name,stok,min_stok,satuan,rak FROM products WHERE stok <= CASE WHEN min_stok > 0 THEN min_stok ELSE ? END ORDER BY CASE WHEN stok <= 0 THEN 0 ELSE 1 END, stok ASC, name ASC LIMIT ?",
+                arrayOf(fallbackMinimum.toString(), limit.toString())
+            ).use { c ->
+                while (c.moveToNext()) out.put(JSONObject()
+                    .put("id", c.getLong(0)).put("code", c.getString(1) ?: "")
+                    .put("name", c.getString(2) ?: "").put("stok", c.getDouble(3))
+                    .put("minStok", c.getDouble(4)).put("satuan", c.getString(5) ?: "")
+                    .put("rak", c.getString(6) ?: ""))
+            }
+            return out.toString()
+        }
 
         fun exportAll(): String {
             val db = readableDatabase
