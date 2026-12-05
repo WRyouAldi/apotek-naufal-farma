@@ -7,7 +7,7 @@
 
 ## 1. Design intent
 
-Create a calm, premium pharmacy POS interface inspired by the supplied grayscale glass UI. The app should feel like a polished native mobile product rather than a stack of plain web cards.
+Create a calm, premium pharmacy POS interface using translucent emerald/mint surfaces. The app should feel like a polished native mobile product rather than a stack of plain web cards.
 
 ### Visual principles
 - **Emerald glass:** translucent mint and pale-green surfaces over a soft pharmacy-green canvas.
@@ -54,7 +54,7 @@ Create a calm, premium pharmacy POS interface inspired by the supplied grayscale
 
 ### Buttons
 - Primary action: emerald/mint gradient with a light edge and clear text.
-- Secondary action: translucent smoke glass.
+- Secondary action: translucent mint glass.
 - Press feedback is subtle; no large bounce or layout shift.
 - Keyboard/focus-visible outlines must remain visible.
 
