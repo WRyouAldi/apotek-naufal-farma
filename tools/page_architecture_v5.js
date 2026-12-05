@@ -62,12 +62,13 @@
       <button data-hero-page="items">▤ &nbsp; Daftar Item</button><button data-hero-page="sync">↻ &nbsp; Sync Data</button><button data-hero-page="report">▥ &nbsp; Laporan</button>
     </div>`;
   // Hero is the opening section of the home page, not a separate route.
-  // Compact single-screen home: the Hero is the dashboard masthead, not a separate scroll section.
-  hero.querySelector('.nf-hero-cta').innerHTML='<span class="nf-cta-grid">⌕</span><b>Cek Harga</b><span class="nf-cta-arrow">→</span>';
-  hero.querySelector('.nf-hero-status')?.remove();
+  // Keep the full Hero identity and make its primary action reveal the real dashboard shortcuts.
+  const dashboardCta=hero.querySelector('.nf-hero-cta');
+  dashboardCta.setAttribute('aria-controls','nfDashboardActions');
+  dashboardCta.setAttribute('aria-label','Jelajahi menu dashboard');
   const heroTop=hero.querySelector('.nf-hero-top');
   if(heroTop&&stats)heroTop.after(stats);
-  hero.querySelector('.nf-hero-cta').onclick=()=>window.nfGo('price');
+  dashboardCta.onclick=()=>document.getElementById('nfDashboardActions')?.scrollIntoView({behavior:'smooth',block:'start'});
   hero.querySelector('.nf-hero-scroll')?.remove();
   const menuButton=hero.querySelector('.nf-hero-menu'),drawer=hero.querySelector('.nf-hero-drawer');
   menuButton.onclick=()=>{const open=drawer.hidden;drawer.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';};
@@ -81,6 +82,7 @@
 
   const home=document.createElement('section'); home.id='nfHome'; home.className='nf-page';
   welcome.id='nfDashboardStart';
+  quick.id='nfDashboardActions';
   home.append(hero,quick);
   const outShortcut=document.createElement('button');
   outShortcut.type='button';outShortcut.className='quick-btn';outShortcut.innerHTML='<span>↗</span><b>Barang Keluar</b><small>Rusak, kedaluwarsa, internal</small>';

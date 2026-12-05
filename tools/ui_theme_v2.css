@@ -153,3 +153,48 @@ body.nf-home-active>.wrap{max-width:760px;padding:12px 14px calc(88px + env(safe
 @media(max-width:350px){#nfHero{gap:12px;padding:13px;border-radius:23px}.nf-hero-copy h1{font-size:28px}.nf-hero-image{aspect-ratio:4/3;max-height:235px}.nf-hero-brand{font-size:16px}.nf-hero-mark{width:46px;height:46px}.quick-btn{grid-template-columns:34px minmax(0,1fr);padding:8px}.quick-btn span{width:32px;height:32px}.nf-glass-nav{left:5px;right:5px;gap:2px}.nf-glass-nav button b{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media(prefers-reduced-transparency:reduce){#nfHero{background:#EFFAF3;backdrop-filter:none;-webkit-backdrop-filter:none}.nf-glass-nav{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Hero + dashboard integration refinement — production home page */
+#nfHero{
+  min-height:clamp(680px,calc(100svh - 104px),860px);
+  grid-template-rows:auto auto auto minmax(240px,1fr);
+  gap:clamp(13px,2.2svh,20px);
+  padding:clamp(17px,4.5vw,26px);
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(255,255,255,.82),transparent 42%),
+    linear-gradient(145deg,rgba(250,255,252,.82),rgba(226,246,235,.70) 62%,rgba(214,239,224,.78));
+  scroll-margin-top:12px;
+}
+.nf-hero-top{min-height:68px}
+.nf-hero-copy{align-self:center;padding-top:2px}
+.nf-hero-copy h1{max-width:14ch}
+.nf-hero-copy p{max-width:34ch}
+.nf-hero-image{
+  width:100%;height:100%;min-height:240px;max-height:420px;
+  aspect-ratio:16/9;object-fit:cover;object-position:center;
+  border-radius:clamp(18px,3vw,26px);
+}
+#nfHome .quick-section{scroll-margin-top:18px}
+.nf-hero-cta{min-height:54px;min-width:190px;font-weight:800}
+.nf-hero-menu,.nf-hero-cta,.nf-hero-drawer button,.quick-btn,.nf-home-tools button,.nf-glass-nav button{touch-action:manipulation}
+.nf-hero-menu:focus-visible,.nf-hero-cta:focus-visible,.nf-hero-drawer button:focus-visible,
+.quick-btn:focus-visible,.nf-home-tools button:focus-visible,.nf-glass-nav button:focus-visible{
+  outline:3px solid #167A59;outline-offset:3px;
+}
+@media(max-width:380px){
+  #nfHero{min-height:660px;padding:16px;gap:13px}
+  .nf-hero-image{min-height:218px;max-height:290px}
+  .nf-hero-mark{width:52px;height:52px;border-radius:17px}
+  .nf-hero-brand{gap:8px;font-size:16px}
+  .nf-hero-menu{width:46px;height:46px;flex-basis:46px}
+  .nf-glass-nav button b{font-size:clamp(7px,2vw,8px);letter-spacing:-.025em}
+}
+@media(min-width:600px){
+  #nfHero{min-height:clamp(760px,calc(100svh - 120px),900px);padding:26px 30px}
+  .nf-hero-image{min-height:300px;max-height:440px}
+}
+@media(prefers-reduced-motion:reduce){
+  #nfHome .quick-section{scroll-behavior:auto}
+  .nf-hero-cta,.quick-btn,.nf-home-tools button{transition:none!important}
+}
+
