@@ -76,6 +76,7 @@ jobs:
       - name: Static UI and feature syntax regression
         run: |
           node --check tools/page_architecture_v5.js
+          node --check tools/dashboard_enhancements_v1.js
           node --check tools/barang_keluar_v3.js
           node --check tools/daftar_item_crud.js
           node --check tools/database_manager_v1.js
@@ -142,14 +143,19 @@ jobs:
           premium_required = [
               'nfInsights', 'listLowStock', 'naufal_farma_theme',
               'naufal_farma_stock_threshold', 'prefers-color-scheme',
-              'nf-smart-shortcut', 'nf-stock-alert', 'data-theme-toggle',
+              'nf-smart-shortcut', 'nf-stock-alert', 'data-theme-toggle', 'data-theme="dark"',
               'Android.listSales(500)', 'Android.productCount()'
           ]
           missing_premium = [item for item in premium_required if item not in premium_js]
           if missing_premium:
               raise SystemExit('Premium dashboard regression: missing ' + ', '.join(missing_premium))
-          if "fun listLowStock(limit: Int, fallbackMinimum: Double)" not in Path('app/src/main/java/com/naufalfarma/apotek/MainActivity.kt').read_text(encoding='utf-8'):
+          native_source = Path('app/src/main/java/com/naufalfarma/apotek/MainActivity.kt').read_text(encoding='utf-8')
+          if "fun listLowStock(limit: Int, fallbackMinimum: Double)" not in native_source:
               raise SystemExit('Native low-stock read API missing')
+          if 'SQLiteOpenHelper(context, "naufal_products.db", null, 4)' not in native_source:
+              raise SystemExit('Database schema version changed unexpectedly')
+          if 'SELECT id,code,name,stok,min_stok,satuan,rak FROM products' not in native_source:
+              raise SystemExit('Low-stock widget must use the existing local products table')
           print('Static UI/feature regression passed; single CSS, navigation and Premium Glass dashboard confirmed')
           PY
 
