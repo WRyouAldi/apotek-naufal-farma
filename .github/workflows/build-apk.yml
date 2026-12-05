@@ -126,7 +126,7 @@ jobs:
               'html[data-theme="dark"]', '.nf-drawer-heading', '.nf-hero-drawer button.active',
               '.nf-glass-nav button[aria-current="page"]',
               'white-space:normal;text-align:center', 'height:72px',
-              'padding-bottom:110px'
+              'calc(116px + env(safe-area-inset-bottom))'
           ]
           missing_style = [item for item in style_required if item not in nav_css]
           if missing_style:
