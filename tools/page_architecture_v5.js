@@ -43,7 +43,7 @@
     </div>
     <div class="nf-hero-copy">
       <div class="nf-hero-status"><span>⌁</span><span>Offline System</span><i></i></div>
-      <h1>Your<br>Pharmacy,<em>Simplified.</em></h1>
+      <h1>Your Pharmacy,<em> Simplified.</em></h1>
       <p>Kelola apotek dengan<br>lebih mudah.</p>
       <button class="nf-hero-cta" type="button"><span class="nf-cta-grid">▦</span><b>Explore Dashboard</b><span class="nf-cta-arrow">→</span></button>
     </div>
