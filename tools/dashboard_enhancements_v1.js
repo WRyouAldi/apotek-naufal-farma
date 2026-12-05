@@ -27,7 +27,7 @@ const routes=[
 function makeDashboard(){
  const home=$('nfHome');if(!home||$('nfInsights'))return;
  const section=document.createElement('section');section.id='nfInsights';
- section.innerHTML='<div class="nf-insight-head"><h3>Ringkasan Apotek</h3><small>Data lokal perangkat</small></div><div class="nf-insight-grid"><article class="nf-insight-card"><span class="nf-insight-icon">▣</span><small>Total Produk</small><strong data-insight-products>—</strong></article><article class="nf-insight-card"><span class="nf-insight-icon">Rp</span><small>Penjualan Hari Ini</small><strong data-insight-sales>—</strong></article><article class="nf-insight-card"><span class="nf-insight-icon">↗</span><small>Transaksi Hari Ini</small><strong data-insight-transactions>—</strong></article><article class="nf-insight-card"><span class="nf-insight-icon">!</span><small>Barang Keluar Hari Ini</small><strong data-insight-outflows>—</strong></article></div><section class="nf-stock-alert" id="nfStockAlert" tabindex="-1" aria-live="polite"><div class="nf-stock-alert-head"><strong>⚠ Stok Menipis</strong><button type="button" data-stock-threshold>Atur batas</button></div><div class="nf-stock-list" data-stock-list><div class="nf-stock-empty">Memuat kondisi persediaan…</div></div></section>';
+ section.innerHTML='<div class="nf-insight-head"><h3>Ringkasan Apotek</h3><small>Data lokal perangkat</small></div><div class="nf-insight-grid"><article class="nf-insight-card"><span class="nf-insight-icon">▣</span><small>Total Produk</small><strong data-insight-products>—</strong></article><article class="nf-insight-card"><span class="nf-insight-icon">Rp</span><small>Penjualan Hari Ini</small><strong data-insight-sales>—</strong></article><article class="nf-insight-card"><span class="nf-insight-icon">↗</span><small>Transaksi Hari Ini</small><strong data-insight-transactions>—</strong></article><article class="nf-insight-card"><span class="nf-insight-icon">!</span><small>Stok Menipis</small><strong data-insight-lowstock>—</strong></article><article class="nf-insight-card"><span class="nf-insight-icon">↗</span><small>Barang Keluar Hari Ini</small><strong data-insight-outflows>—</strong></article></div><section class="nf-stock-alert" id="nfStockAlert" tabindex="-1" aria-live="polite"><div class="nf-stock-alert-head"><strong>⚠ Stok Menipis</strong><button type="button" data-stock-threshold>Atur batas</button></div><div class="nf-stock-list" data-stock-list><div class="nf-stock-empty">Memuat kondisi persediaan…</div></div></section>';
  const hero=$('nfHero');if(hero)hero.insertAdjacentElement('afterend',section);else home.prepend(section);
  const smart=document.createElement('section');smart.className='nf-smart-shortcuts';smart.id='nfSmartShortcuts';
  smart.innerHTML='<div class="nf-insight-head"><h3>Pintasan Cerdas</h3><small>Sering digunakan</small></div><div class="nf-smart-grid" data-smart-grid></div>';
@@ -41,13 +41,14 @@ function refresh(){
  if(!$('nfHome'))return;
  try{
   if(!window.Android||typeof Android.dashboardSummary!=='function')throw Error('Ringkasan native belum tersedia');
-  const summary=JSON.parse(Android.dashboardSummary()||'{}'),sales=summary.sales||{},out=summary.outflows||{};
+  const summary=JSON.parse(Android.dashboardSummary(threshold())||'{}'),sales=summary.sales||{},out=summary.outflows||{};
   const setText=(s,v)=>{const e=document.querySelector(s);if(e)e.textContent=v};
   setText('[data-insight-products]',Number(summary.products||0).toLocaleString('id-ID'));
   setText('[data-insight-sales]',money(sales.total||0));
   setText('[data-insight-transactions]',Number(sales.count||0).toLocaleString('id-ID'));
+  setText('[data-insight-lowstock]',Number(summary.lowStockCount||0).toLocaleString('id-ID'));
   setText('[data-insight-outflows]',Number(out.count||0).toLocaleString('id-ID'));
- }catch(e){['[data-insight-products]','[data-insight-sales]','[data-insight-transactions]','[data-insight-outflows]'].forEach(s=>{const e=document.querySelector(s);if(e)e.textContent='—'})}
+ }catch(e){['[data-insight-products]','[data-insight-sales]','[data-insight-transactions]','[data-insight-lowstock]','[data-insight-outflows]'].forEach(s=>{const e=document.querySelector(s);if(e)e.textContent='—'})}
  const list=$('[data-stock-list]');if(!list)return;
  try{
   if(!window.Android||typeof Android.listLowStock!=='function'){list.innerHTML='<div class="nf-stock-empty">Informasi stok belum tersedia pada versi ini.</div>';return}
