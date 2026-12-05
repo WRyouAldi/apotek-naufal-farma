@@ -144,7 +144,7 @@ jobs:
               'nfInsights', 'listLowStock', 'naufal_farma_theme',
               'naufal_farma_stock_threshold', 'prefers-color-scheme',
               'nf-smart-shortcut', 'nf-stock-alert', 'data-theme-toggle',
-              'Android.dashboardSummary()', 'Android.productCount()'
+              'Android.dashboardSummary()'
           ]
           missing_premium = [item for item in premium_required if item not in premium_js]
           if missing_premium:
@@ -154,6 +154,8 @@ jobs:
               raise SystemExit('Native low-stock read API missing')
           if "fun dashboardSummary(): String" not in native_source:
               raise SystemExit('Native dashboard summary API missing')
+          if "fun productCount(): Int = productDb.count()" not in native_source:
+              raise SystemExit('Native product count API missing')
           if 'SQLiteOpenHelper(context, "naufal_products.db", null, 4)' not in native_source:
               raise SystemExit('Database schema version changed unexpectedly')
           if 'SELECT id,code,name,stok,min_stok,satuan,rak FROM products' not in native_source:
