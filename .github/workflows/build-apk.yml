@@ -108,7 +108,37 @@ jobs:
           css = Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
           if css.count('Hero + dashboard integration refinement') != 1:
               raise SystemExit('Hero theme injection marker is missing or duplicated')
-          print('Static UI/feature regression passed; one canonical stylesheet confirmed')
+          nav_js = Path('tools/page_architecture_v5.js').read_text(encoding='utf-8')
+          nav_css = Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
+          nav_required = [
+              'aria-controls="nfMoreDrawer"', 'aria-label="Menu lainnya"',
+              'nf-drawer-heading', 'const closeDrawer=', "e.key==='Escape'",
+              "page==='items'||page==='sync'", "b.setAttribute('aria-current','page')",
+              "window.nfGo=function(page)", "window.focusCart=function()",
+              "window.focusReport=function()", "window.focusOut=function()",
+              "window.focusItems=function()", "window.focusSync=function()"
+          ]
+          missing_nav = [item for item in nav_required if item not in nav_js]
+          if missing_nav:
+              raise SystemExit('Navigation regression: missing ' + ', '.join(missing_nav))
+          style_required = [
+              '.nf-drawer-heading', '.nf-hero-drawer button.active',
+              '.nf-glass-nav button[aria-current="page"]',
+              'white-space:normal;text-align:center', 'height:72px',
+              'padding-bottom:110px'
+          ]
+          missing_style = [item for item in style_required if item not in nav_css]
+          if missing_style:
+              raise SystemExit('Navigation style regression: missing ' + ', '.join(missing_style))
+          feature_guards = [
+              "if(page==='price')setTimeout", "if(page==='items')window.nfCrudRefresh",
+              "if(page==='sync')window.nfCloudSyncInit", "if(page==='report')window.nfReportRefresh",
+              "if(scan && window.Android?.scanBarcode)", "window.nfGo('transaction')"
+          ]
+          missing_features = [item for item in feature_guards if item not in nav_js]
+          if missing_features:
+              raise SystemExit('Feature navigation hook missing: ' + ', '.join(missing_features))
+          print('Static UI/feature regression passed; one canonical stylesheet and navigation routes confirmed')
           PY
 
 
