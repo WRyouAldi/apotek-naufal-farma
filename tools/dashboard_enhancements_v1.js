@@ -40,11 +40,13 @@ function makeDashboard(){
 function refresh(){
  if(!$('nfHome'))return;
  try{
-  const count=window.Android&&typeof Android.productCount==='function'?Number(Android.productCount()):null;
-  const sales=salesToday(),out=outflowsToday(),total=sales.reduce((sum,x)=>sum+Number(x.total||0),0);
+  if(!window.Android||typeof Android.dashboardSummary!=='function')throw Error('Ringkasan native belum tersedia');
+  const summary=JSON.parse(Android.dashboardSummary()||'{}'),sales=summary.sales||{},out=summary.outflows||{};
   const setText=(s,v)=>{const e=document.querySelector(s);if(e)e.textContent=v};
-  setText('[data-insight-products]',count===null?'—':count.toLocaleString('id-ID'));
-  setText('[data-insight-sales]',money(total));setText('[data-insight-transactions]',sales.length.toLocaleString('id-ID'));setText('[data-insight-outflows]',out.length.toLocaleString('id-ID'));
+  setText('[data-insight-products]',Number(summary.products||0).toLocaleString('id-ID'));
+  setText('[data-insight-sales]',money(sales.total||0));
+  setText('[data-insight-transactions]',Number(sales.count||0).toLocaleString('id-ID'));
+  setText('[data-insight-outflows]',Number(out.count||0).toLocaleString('id-ID'));
  }catch(e){['[data-insight-products]','[data-insight-sales]','[data-insight-transactions]','[data-insight-outflows]'].forEach(s=>{const e=document.querySelector(s);if(e)e.textContent='—'})}
  const list=$('[data-stock-list]');if(!list)return;
  try{
