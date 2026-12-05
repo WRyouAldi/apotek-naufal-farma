@@ -41,32 +41,6 @@ jobs:
       - name: Prepare APK HTML
         run: python3 tools/prepare_apk_v3.py
 
-      - name: Static UI and feature syntax regression
-        run: |
-          node --check tools/page_architecture_v5.js
-          node --check tools/barang_keluar_v3.js
-          node --check tools/daftar_item_crud.js
-          node --check tools/database_manager_v1.js
-          node --check tools/report_ui_v2.js
-          node --check tools/transaction_print_v1.js
-          node --check tools/csv_import_v2.js
-          python3 - <<'PY'
-          from pathlib import Path
-          html = Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
-          required = [
-              'Explore Dashboard', 'nfDashboardActions', 'aria-controls',
-              'nfPrice', 'nfTransaction', 'nfOut', 'nfReport', 'nfItems', 'nfSync',
-              'csvImportV2', 'githubCloudSync'
-          ]
-          missing = [item for item in required if item not in html]
-          if missing:
-              raise SystemExit('UI/feature regression: missing ' + ', '.join(missing))
-          css = Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
-          if css.count('Hero + dashboard integration refinement') != 1:
-              raise SystemExit('Hero theme injection marker is missing or duplicated')
-          print('Static UI/feature regression passed')
-          PY
-
       - name: Inject robust CSV importer
         run: |
           python3 - <<'PY'
@@ -98,6 +72,33 @@ jobs:
           p.write_text(s,encoding='utf-8')
           print('Injected GitHub Cloud Sync')
           PY
+
+      - name: Static UI and feature syntax regression
+        run: |
+          node --check tools/page_architecture_v5.js
+          node --check tools/barang_keluar_v3.js
+          node --check tools/daftar_item_crud.js
+          node --check tools/database_manager_v1.js
+          node --check tools/report_ui_v2.js
+          node --check tools/transaction_print_v1.js
+          node --check tools/csv_import_v2.js
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
+          required = [
+              'Explore Dashboard', 'nfDashboardActions', 'aria-controls',
+              'nfPrice', 'nfTransaction', 'nfOut', 'nfReport', 'nfItems', 'nfSync',
+              'csvImportV2', 'githubCloudSync'
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit('UI/feature regression: missing ' + ', '.join(missing))
+          css = Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
+          if css.count('Hero + dashboard integration refinement') != 1:
+              raise SystemExit('Hero theme injection marker is missing or duplicated')
+          print('Static UI/feature regression passed')
+          PY
+
 
       - name: Apply robust A4 PDF renderer
         run: python3 tools/patch_pdf_a4.py
