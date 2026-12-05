@@ -69,7 +69,7 @@
   dashboardCta.setAttribute('aria-label','Jelajahi menu dashboard');
   const heroTop=hero.querySelector('.nf-hero-top');
   if(heroTop&&stats)heroTop.after(stats);
-  dashboardCta.onclick=()=>document.getElementById('nfDashboardActions')?.scrollIntoView({behavior:'smooth',block:'start'});
+  dashboardCta.onclick=()=> (document.getElementById('nfInsights')||document.getElementById('nfDashboardActions'))?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   hero.querySelector('.nf-hero-scroll')?.remove();
   const menuButton=hero.querySelector('.nf-hero-menu'),drawer=hero.querySelector('.nf-hero-drawer');
   const closeDrawer=()=>{drawer.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';};
