@@ -93,10 +93,22 @@ jobs:
           missing = [item for item in required if item not in html]
           if missing:
               raise SystemExit('UI/feature regression: missing ' + ', '.join(missing))
+          from html.parser import HTMLParser
+          class StyleAudit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.styles = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == 'style':
+                      self.styles.append(dict(attrs).get('id', ''))
+          audit = StyleAudit()
+          audit.feed(html)
+          if audit.styles != ['naufalMintDesignSystem']:
+              raise SystemExit(f'Legacy CSS remains in generated APK: {audit.styles}')
           css = Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
           if css.count('Hero + dashboard integration refinement') != 1:
               raise SystemExit('Hero theme injection marker is missing or duplicated')
-          print('Static UI/feature regression passed')
+          print('Static UI/feature regression passed; one canonical stylesheet confirmed')
           PY
 
 
