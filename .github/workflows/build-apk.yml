@@ -34,6 +34,8 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/ionic-core" --no-save --no-audit --no-fund @ionic/core@9.0.15
           mkdir -p app/src/main/assets/ionic
           cp -R "$RUNNER_TEMP/ionic-core/node_modules/@ionic/core/dist/ionic/." app/src/main/assets/ionic/
+          mkdir -p app/src/main/assets/ionic/css
+          cp -R "$RUNNER_TEMP/ionic-core/node_modules/@ionic/core/css/." app/src/main/assets/ionic/css/
           test -s app/src/main/assets/ionic/ionic.esm.js
           test -s app/src/main/assets/ionic/css/ionic.bundle.css
           echo "Ionic Core 9.0.15 bundled into APK assets"
