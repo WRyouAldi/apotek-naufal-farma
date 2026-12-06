@@ -63,11 +63,11 @@
   // Hero is the opening section of the home page, not a separate route.
   // Keep the full Hero identity and make its primary action reveal the real dashboard shortcuts.
   const dashboardCta=hero.querySelector('.nf-hero-cta');
-  dashboardCta.setAttribute('aria-controls','nfDashboardActions');
+  dashboardCta.setAttribute('aria-controls','nfInsights');
   dashboardCta.setAttribute('aria-label','Jelajahi menu dashboard');
   const heroTop=hero.querySelector('.nf-hero-top');
   if(heroTop&&stats)heroTop.after(stats);
-  dashboardCta.onclick=()=> (document.getElementById('nfInsights')||document.getElementById('nfDashboardActions'))?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  dashboardCta.onclick=()=> (document.getElementById('nfInsights'))?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   hero.querySelector('.nf-hero-scroll')?.remove();
   const menuButton=hero.querySelector('.nf-hero-menu'),drawer=hero.querySelector('.nf-hero-drawer');
   const closeDrawer=()=>{drawer.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';};
@@ -84,12 +84,7 @@
 
   const home=document.createElement('section'); home.id='nfHome'; home.className='nf-page';
   welcome.id='nfDashboardStart';
-  quick.id='nfDashboardActions';
-  home.append(hero,quick);
-  const outShortcut=document.createElement('button');
-  outShortcut.type='button';outShortcut.className='quick-btn';outShortcut.innerHTML='<span>↗</span><b>Barang Keluar</b><small>Rusak, kedaluwarsa, internal</small>';
-  outShortcut.addEventListener('click',()=>window.nfGo('out'));
-  quick.querySelector('.quick-grid')?.appendChild(outShortcut);
+  home.append(hero);
   if(legacyStatus) home.appendChild(legacyStatus);
 
   // Secondary data tools live in the top menu to avoid duplicate dashboard navigation.
