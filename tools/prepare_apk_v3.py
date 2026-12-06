@@ -56,10 +56,24 @@ for style_id in [
 # Remove the original unlabelled monolithic baseline theme as well.
 s=re.sub(r'<style>.*?</style>\s*','',s,count=1,flags=re.S)
 theme=Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
+ionic_css='<link id="ionicCoreStyles" rel="stylesheet" href="ionic/css/ionic.bundle.css">\\n'
+if 'id="ionicCoreStyles"' not in s:
+    s=s[:head_pos]+ionic_css+s[head_pos:]
 style_tag='<style id="naufalMintDesignSystem">\n'+theme+'\n</style>\n'
+
 head_pos=s.lower().find('</head>')
 if head_pos<0: raise SystemExit('index.html: </head> not found')
 s=s[:head_pos]+style_tag+s[head_pos:]
+# Load Ionic Core from the APK assets (never from a CDN).
+if not Path('app/src/main/assets/ionic/ionic.esm.js').is_file():
+    raise SystemExit('Ionic Core bundle missing: app/src/main/assets/ionic/ionic.esm.js')
+if not Path('app/src/main/assets/ionic/css/ionic.bundle.css').is_file():
+    raise SystemExit('Ionic Core stylesheet missing: app/src/main/assets/ionic/css/ionic.bundle.css')
+module_tag='<script id="ionicCoreRuntime" type="module" src="ionic/ionic.esm.js"></script>\\n'
+if 'id="ionicCoreRuntime"' not in s:
+    body_pos=s.lower().rfind('</body>')
+    if body_pos<0: raise SystemExit('index.html: </body> not found')
+    s=s[:body_pos]+module_tag+s[body_pos:]
 p.write_text(s,encoding='utf-8')
 
 # Enforce one stylesheet in the generated WebView document. HTMLParser treats
@@ -79,4 +93,4 @@ if audit.styles != ['naufalMintDesignSystem']:
     raise SystemExit(f'CSS consolidation failed: expected one canonical stylesheet, got {audit.styles}')
 print('CSS audit passed: one canonical stylesheet; legacy styles removed')
 
-print('Prepared APK HTML with database manager, consolidated UI V3, transaction printing, and mobile layout normalization')
+print('Prepared APK HTML with offline Ionic Core, database manager, Premium Glass UI, and mobile layout normalization')
