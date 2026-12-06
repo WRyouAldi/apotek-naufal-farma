@@ -245,13 +245,13 @@ jobs:
             gradle :app:assembleRelease --no-daemon
             cp app/build/outputs/apk/release/app-release.apk "app/build/outputs/apk/release/Apotek-Naufal-Farma-V18-Gate-Build-${GITHUB_RUN_NUMBER}.apk"
             echo "APK_VARIANT=release" >> "$GITHUB_ENV"
-            echo "APK_PATH=app/build/outputs/apk/release/Apotek-Naufal-Farma-V17-Build-${GITHUB_RUN_NUMBER}.apk" >> "$GITHUB_ENV"
+            echo "APK_PATH=app/build/outputs/apk/release/Apotek-Naufal-Farma-V18-Gate-Build-${GITHUB_RUN_NUMBER}.apk" >> "$GITHUB_ENV"
           else
             echo "Persistent signing key not configured; building debug APK"
             gradle :app:assembleDebug --no-daemon
             cp app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/Apotek-Naufal-Farma-V17-Build-${GITHUB_RUN_NUMBER}.apk"
             echo "APK_VARIANT=debug" >> "$GITHUB_ENV"
-            echo "APK_PATH=app/build/outputs/apk/debug/Apotek-Naufal-Farma-V17-Build-${GITHUB_RUN_NUMBER}.apk" >> "$GITHUB_ENV"
+            echo "APK_PATH=app/build/outputs/apk/debug/Apotek-Naufal-Farma-V18-Gate-Build-${GITHUB_RUN_NUMBER}.apk" >> "$GITHUB_ENV"
           fi
 
       - name: Show app version
