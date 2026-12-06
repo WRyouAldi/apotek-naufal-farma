@@ -185,7 +185,7 @@ jobs:
           missing_shell = [item for item in shell_required if item not in shell]
           if missing_shell:
               raise SystemExit('V18 shell missing: ' + ', '.join(missing_shell))
-          for item in ['window.nfGo?.(page)', 'productCount()', 'listLowStock(3,5)', 'focusCart?.()', 'focusOut?.()']:
+          for item in ['win.nfGo?.(page)', 'productCount()', 'listLowStock(3,5)', 'focusCart?.()', 'focusOut?.()']:
               if item not in shell_js:
                   raise SystemExit('V18 legacy adapter missing: ' + item)
           for item in ['.hero{', '.summary-grid{', '.dock{', 'body.dark', 'prefers-reduced-motion']:
