@@ -56,20 +56,21 @@ for style_id in [
 # Remove the original unlabelled monolithic baseline theme as well.
 s=re.sub(r'<style>.*?</style>\s*','',s,count=1,flags=re.S)
 theme=Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
-ionic_css='<link id="ionicCoreStyles" rel="stylesheet" href="ionic/css/ionic.bundle.css">\\n'
+ionic_css='<link id="ionicCoreStyles" rel="stylesheet" href="ionic/css/ionic.bundle.css">\n'
 if 'id="ionicCoreStyles"' not in s:
     s=s[:head_pos]+ionic_css+s[head_pos:]
+# Recalculate after the link insertion so Premium Glass overrides Ionic defaults.
 style_tag='<style id="naufalMintDesignSystem">\n'+theme+'\n</style>\n'
-
 head_pos=s.lower().find('</head>')
 if head_pos<0: raise SystemExit('index.html: </head> not found')
 s=s[:head_pos]+style_tag+s[head_pos:]
-# Load Ionic Core from the APK assets (never from a CDN).
+
+# Load Ionic Core from APK assets only; no runtime CDN dependency.
 if not Path('app/src/main/assets/ionic/ionic.esm.js').is_file():
     raise SystemExit('Ionic Core bundle missing: app/src/main/assets/ionic/ionic.esm.js')
 if not Path('app/src/main/assets/ionic/css/ionic.bundle.css').is_file():
     raise SystemExit('Ionic Core stylesheet missing: app/src/main/assets/ionic/css/ionic.bundle.css')
-module_tag='<script id="ionicCoreRuntime" type="module" src="ionic/ionic.esm.js"></script>\\n'
+module_tag='<script id="ionicCoreRuntime" type="module" src="ionic/ionic.esm.js"></script>\n'
 if 'id="ionicCoreRuntime"' not in s:
     body_pos=s.lower().rfind('</body>')
     if body_pos<0: raise SystemExit('index.html: </body> not found')
