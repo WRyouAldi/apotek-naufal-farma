@@ -56,6 +56,8 @@ for style_id in [
 # Remove the original unlabelled monolithic baseline theme as well.
 s=re.sub(r'<style>.*?</style>\s*','',s,count=1,flags=re.S)
 theme=Path('tools/ui_theme_v2.css').read_text(encoding='utf-8')
+head_pos=s.lower().find('</head>')
+if head_pos<0: raise SystemExit('index.html: </head> not found')
 ionic_css='<link id="ionicCoreStyles" rel="stylesheet" href="ionic/css/ionic.bundle.css">\n'
 if 'id="ionicCoreStyles"' not in s:
     s=s[:head_pos]+ionic_css+s[head_pos:]
