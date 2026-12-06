@@ -114,7 +114,7 @@ class MainActivity : Activity() {
                 }
             }
             webView.addJavascriptInterface(AppBridge(), "Android")
-            webView.loadUrl("file:///android_asset/index.html")
+            webView.loadUrl("file:///android_asset/naufal-ui/index.html")
         }, 820)
     }
 
