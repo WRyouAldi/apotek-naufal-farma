@@ -143,3 +143,17 @@ html[data-theme="dark"] #nfCrudModal .nf-crud-box{background:#182a21!important;c
 @media(max-width:350px){#nfHero{min-height:620px;padding:13px;gap:12px}.nf-hero-copy h1{font-size:29px}.nf-hero-image{min-height:195px;max-height:245px}.nf-hero-brand{font-size:15px}.nf-hero-mark{width:48px;height:48px}.quick-btn{grid-template-columns:34px minmax(0,1fr);padding:8px}.quick-btn span{width:32px;height:32px}.nf-glass-nav{gap:2px!important}.nf-glass-nav button b{font-size:8px}.nf-insight-grid,.nf-smart-grid{gap:6px}.nf-insight-card{padding:10px}.nf-insight-card strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.quick-btn:active,.nf-smart-shortcut:active,.nf-hero-cta:active{transform:none}}
 @media(prefers-reduced-transparency:reduce){#nfHero,.nf-page-head,.nf-glass-nav,.nf-insight-card,.nf-stock-alert,.nf-smart-shortcut,.quick-btn{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#f1faf4!important}}
+
+
+/* Navigation UX refinement — one primary nav, one secondary menu. */
+.nf-hero-drawer{grid-template-columns:1fr;gap:7px;padding:14px}
+.nf-drawer-group-label{padding:9px 3px 2px;color:var(--nf-muted);font-size:9px;font-weight:850;letter-spacing:.12em}
+.nf-hero-drawer button{display:flex;align-items:center;min-height:48px;padding:0 13px;font-size:13px}
+.nf-hero-drawer button[data-theme-toggle]{margin-top:2px}
+.nf-glass-nav{height:76px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:6px!important;gap:3px!important}
+.nf-glass-nav button{min-height:62px;height:62px;gap:5px;padding:5px 2px}
+.nf-glass-nav button span{font-size:20px}
+.nf-glass-nav button b{font-size:9px;line-height:1.1;white-space:nowrap;overflow-wrap:normal}
+.nf-glass-nav button:focus-visible,.nf-hero-menu:focus-visible,.nf-hero-drawer button:focus-visible{outline:3px solid #168363;outline-offset:2px}
+.nf-glass-nav button.active{font-weight:850}
+@media(max-width:360px){.nf-glass-nav{width:calc(100% - 12px)!important;gap:1px!important}.nf-glass-nav button b{font-size:8px}.nf-glass-nav button{padding-inline:0}}
