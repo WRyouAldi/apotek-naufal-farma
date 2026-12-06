@@ -157,3 +157,68 @@ html[data-theme="dark"] #nfCrudModal .nf-crud-box{background:#182a21!important;c
 .nf-glass-nav button:focus-visible,.nf-hero-menu:focus-visible,.nf-hero-drawer button:focus-visible{outline:3px solid #168363;outline-offset:2px}
 .nf-glass-nav button.active{font-weight:850}
 @media(max-width:360px){.nf-glass-nav{width:calc(100% - 12px)!important;gap:1px!important}.nf-glass-nav button b{font-size:8px}.nf-glass-nav button{padding-inline:0}}
+
+
+/* FINAL MOBILE NAVBAR — compact emerald dock */
+.nf-glass-nav{
+ position:fixed!important;z-index:9999!important;
+ left:50%!important;right:auto!important;
+ bottom:calc(9px + env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;
+ width:calc(100% - 24px)!important;max-width:520px!important;
+ height:70px!important;min-height:70px!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ align-items:center!important;gap:5px!important;padding:7px!important;
+ overflow:visible!important;border:1px solid #2b705b!important;
+ border-radius:22px!important;
+ background:linear-gradient(145deg,#073f32 0%,#075d47 58%,#087456 100%)!important;
+ box-shadow:0 10px 28px #063e2f42,0 2px 6px #063e2f20,inset 0 1px 0 #ffffff25!important;
+ backdrop-filter:blur(18px) saturate(140%)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(140%)!important;
+}
+.nf-glass-nav button{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ min-width:0!important;width:100%!important;height:54px!important;min-height:54px!important;
+ gap:4px!important;padding:4px 1px!important;margin:0!important;
+ border:1px solid transparent!important;border-radius:15px!important;
+ background:transparent!important;color:#c4ded3!important;
+ box-shadow:none!important;transform:none!important;
+}
+.nf-glass-nav button span{
+ display:block!important;color:inherit!important;font-size:20px!important;
+ line-height:1!important;font-weight:600!important;
+}
+.nf-glass-nav button b{
+ display:block!important;max-width:100%!important;
+ color:inherit!important;font-size:9px!important;font-weight:650!important;
+ line-height:1.05!important;letter-spacing:0!important;
+ white-space:nowrap!important;overflow-wrap:normal!important;
+}
+.nf-glass-nav button.active,
+.nf-glass-nav button[aria-current="page"]{
+ color:#063d30!important;
+ border-color:#b5f0d4!important;
+ background:linear-gradient(145deg,#d9ffeb,#a9e9cb)!important;
+ box-shadow:0 3px 10px #001e1640,inset 0 1px 0 #ffffffb5!important;
+}
+.nf-glass-nav button:active{transform:scale(.96)!important}
+.nf-glass-nav button:focus-visible{outline:2px solid #e0ffed!important;outline-offset:2px!important}
+html[data-theme="dark"] .nf-glass-nav{
+ background:linear-gradient(145deg,#071e19,#103e30 70%,#14523d)!important;
+ border-color:#386b56!important;
+}
+html[data-theme="dark"] .nf-glass-nav button{color:#c1d9ce!important}
+html[data-theme="dark"] .nf-glass-nav button.active,
+html[data-theme="dark"] .nf-glass-nav button[aria-current="page"]{
+ color:#073c2f!important;background:linear-gradient(145deg,#d1f9e3,#8ed7b5)!important;
+}
+@media(max-width:370px){
+ .nf-glass-nav{width:calc(100% - 16px)!important;gap:2px!important;padding:6px!important}
+ .nf-glass-nav button{height:54px!important;gap:3px!important}
+ .nf-glass-nav button span{font-size:18px!important}
+ .nf-glass-nav button b{font-size:8px!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ .nf-glass-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
