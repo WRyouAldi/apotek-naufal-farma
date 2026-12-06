@@ -222,3 +222,52 @@ html[data-theme="dark"] .nf-glass-nav button[aria-current="page"]{
 @media(prefers-reduced-transparency:reduce){
  .nf-glass-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
+
+
+/* FLOATING NAVBAR — detached glass capsule */
+.nf-glass-nav{
+ left:50%!important;right:auto!important;
+ bottom:calc(18px + env(safe-area-inset-bottom))!important;
+ width:calc(100% - 40px)!important;max-width:480px!important;
+ height:76px!important;min-height:76px!important;
+ padding:8px!important;gap:6px!important;
+ border:1px solid #ffffffd9!important;border-radius:28px!important;
+ background:linear-gradient(135deg,rgba(250,255,252,.91),rgba(218,249,234,.83))!important;
+ box-shadow:0 16px 38px rgba(5,65,47,.22),0 4px 12px rgba(5,65,47,.12),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(24px) saturate(170%)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(170%)!important;
+}
+.nf-glass-nav button{
+ height:58px!important;min-height:58px!important;border-radius:20px!important;
+ color:#55776a!important;gap:4px!important;
+}
+.nf-glass-nav button span{font-size:21px!important}
+.nf-glass-nav button b{font-size:9px!important;font-weight:700!important}
+.nf-glass-nav button.active,
+.nf-glass-nav button[aria-current="page"]{
+ color:#064532!important;
+ border:1px solid rgba(76,176,130,.42)!important;
+ background:linear-gradient(145deg,#dffff0,#b7efd3)!important;
+ box-shadow:0 5px 14px rgba(9,112,73,.16),inset 0 1px 0 #ffffff!important;
+}
+.nf-glass-nav button:active{transform:translateY(-2px) scale(.97)!important}
+html[data-theme="dark"] .nf-glass-nav{
+ background:linear-gradient(135deg,rgba(13,39,30,.94),rgba(17,65,47,.91))!important;
+ border-color:rgba(174,230,200,.28)!important;
+ box-shadow:0 16px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+html[data-theme="dark"] .nf-glass-nav button{color:#b8d7c8!important}
+html[data-theme="dark"] .nf-glass-nav button.active,
+html[data-theme="dark"] .nf-glass-nav button[aria-current="page"]{
+ color:#073e2e!important;background:linear-gradient(145deg,#dffff0,#a9e7c7)!important;
+}
+.nf-page{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+@media(max-width:370px){
+ .nf-glass-nav{width:calc(100% - 28px)!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;gap:3px!important;padding:6px!important}
+ .nf-glass-nav button{height:58px!important;min-height:58px!important}
+ .nf-glass-nav button span{font-size:19px!important}
+ .nf-glass-nav button b{font-size:8px!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ .nf-glass-nav{background:#f1faf4!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
