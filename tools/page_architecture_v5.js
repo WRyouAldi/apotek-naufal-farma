@@ -58,9 +58,7 @@
     </div>
     <nav class="nf-hero-drawer" id="nfMoreDrawer" aria-label="Menu lainnya" hidden>
       <div class="nf-drawer-heading"><strong>Menu Lainnya</strong><small>Fitur pengelolaan apotek</small></div>
-      <button type="button" data-hero-page="home">Dashboard</button><button type="button" data-hero-page="price">Cek Harga</button>
-      <button type="button" data-hero-page="transaction">Transaksi</button><button type="button" data-hero-page="out">Barang Keluar</button>
-      <button type="button" data-hero-page="items">▤ &nbsp; Daftar Item</button><button type="button" data-hero-page="sync">↻ &nbsp; Sync Data</button><button type="button" data-hero-page="report">▥ &nbsp; Laporan</button><button type="button" data-theme-toggle aria-pressed="false">◐ &nbsp; Mode Gelap</button>
+      <div class="nf-drawer-group-label">PENGELOLAAN DATA</div><button type="button" data-hero-page="items">▤ &nbsp; Daftar Item</button><button type="button" data-hero-page="sync">↻ &nbsp; Sinkronisasi Data</button><div class="nf-drawer-group-label">TAMPILAN</div><button type="button" data-theme-toggle aria-pressed="false">◐ &nbsp; Mode Gelap</button>
     </nav>`;
   // Hero is the opening section of the home page, not a separate route.
   // Keep the full Hero identity and make its primary action reveal the real dashboard shortcuts.
@@ -73,7 +71,8 @@
   hero.querySelector('.nf-hero-scroll')?.remove();
   const menuButton=hero.querySelector('.nf-hero-menu'),drawer=hero.querySelector('.nf-hero-drawer');
   const closeDrawer=()=>{drawer.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';};
-  menuButton.onclick=()=>{const open=drawer.hidden;drawer.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';};
+  menuButton.onclick=()=>{const open=drawer.hidden;drawer.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';if(open)drawer.querySelector('button')?.focus();};
+  document.addEventListener('click',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!menuButton.contains(e.target))closeDrawer();});
   drawer.querySelectorAll('[data-hero-page]').forEach(b=>b.onclick=()=>window.nfGo(b.dataset.heroPage));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden){closeDrawer();menuButton.focus();}});
   try{
@@ -93,9 +92,7 @@
   quick.querySelector('.quick-grid')?.appendChild(outShortcut);
   if(legacyStatus) home.appendChild(legacyStatus);
 
-  const more=document.createElement('div'); more.className='nf-more-link';
-  more.innerHTML='<div class="nf-home-tools-title"><b>DATABASE & SINKRONISASI</b><small>Kelola item lokal dan perbarui data perangkat</small></div><div class="nf-home-tools"><button type="button" data-open-items><span>▤</span><b>Daftar Item</b><small>Tambah, edit, import CSV</small></button><button type="button" data-open-sync><span>↻</span><b>Sync Data</b><small>Perbarui dari cloud</small></button></div>';
-  home.insertBefore(more,quick);
+  // Secondary data tools live in the top menu to avoid duplicate dashboard navigation.
 
   const price=make('nfPrice','Cek Harga','Cari nama, kode, barcode, dan harga jual.');
   const priceIntro=document.createElement('div'); priceIntro.className='nf-page-intro';
@@ -123,12 +120,13 @@
 
   // Rebuild the existing navigation instead of creating a second navigation bar.
   if(nodes.bottom){
+    nodes.bottom.setAttribute('aria-label','Navigasi utama');
     nodes.bottom.innerHTML=
-      '<button type="button" data-page="home"><span>⌂</span><b>Beranda</b></button>'+
-      '<button type="button" data-page="price"><span>⌕</span><b>Harga</b></button>'+
-      '<button type="button" data-page="transaction"><span>▣</span><b>Transaksi</b></button>'+
-      '<button type="button" data-page="out"><span>↗</span><b>Barang Keluar</b></button>'+
-      '<button type="button" data-page="report"><span>▥</span><b>Laporan</b></button>';
+      '<button type="button" data-page="home" aria-label="Beranda"><span aria-hidden="true">⌂</span><b>Beranda</b></button>'+
+      '<button type="button" data-page="price" aria-label="Cari harga"><span aria-hidden="true">⌕</span><b>Harga</b></button>'+
+      '<button type="button" data-page="transaction" aria-label="Transaksi"><span aria-hidden="true">▣</span><b>Transaksi</b></button>'+
+      '<button type="button" data-page="out" aria-label="Stok keluar"><span aria-hidden="true">↗</span><b>Stok</b></button>'+
+      '<button type="button" data-page="report" aria-label="Laporan"><span aria-hidden="true">▥</span><b>Laporan</b></button>';
     nodes.bottom.classList.add('nf-glass-nav');
     nodes.bottom.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>window.nfGo(b.dataset.page)));
   }
@@ -169,6 +167,8 @@
     menuButton.classList.toggle('nf-menu-page-active',page==='items'||page==='sync');
     menuButton.setAttribute('aria-label',page==='items'?'Menu lainnya, halaman Daftar Item':page==='sync'?'Menu lainnya, halaman Sync Data':'Buka menu lainnya');
     window.scrollTo({top:0,behavior:'auto'});
+    const pageHeading=document.querySelector('#'+map[page]+' .nf-page-head h2');
+    if(pageHeading)document.title=pageHeading.textContent+' — Naufal Farma';
     if(page==='price')setTimeout(()=>document.getElementById('q')?.focus(),0);
     if(page==='items')window.nfCrudRefresh?.();
     if(page==='sync')window.nfCloudSyncInit?.();
@@ -187,8 +187,6 @@
   window.focusOut=function(){window.nfGo('out')};
   window.focusItems=function(){window.nfGo('items')};
   window.focusSync=function(){window.nfGo('sync')};
-  more.querySelector('[data-open-items]').onclick=window.focusItems;
-  more.querySelector('[data-open-sync]').onclick=function(){window.nfGo('sync')};
 
   // Remove legacy bottom navigation and menu hooks that could scroll instead of navigating.
   document.querySelectorAll('#bottomNavV15 button').forEach(b=>{
