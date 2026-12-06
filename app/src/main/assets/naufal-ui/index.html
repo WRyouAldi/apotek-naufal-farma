@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07533f">
+<title>Naufal Farma</title>
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">✚</div><div><strong>Naufal Farma</strong><small>Apotek &amp; Sehat Bersama</small></div></div>
+  <button class="icon-button" id="themeToggle" aria-label="Ganti tema">◐</button>
+</header>
+<main id="home" class="home-view">
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">APOTEK • DATABASE OFFLINE</span><h1>Sehat Lebih Mudah Bersama Kami</h1><p>Kelola apotek Anda dengan lebih praktis.</p><button id="explore" class="primary">Explore Dashboard <span>→</span></button></div>
+    <div class="hero-art" aria-hidden="true"><div class="cross">✚</div><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div></div>
+  </section>
+  <section class="summary-grid" aria-label="Ringkasan apotek">
+    <article class="summary-card"><span class="summary-icon">▦</span><div><small>Total Produk</small><strong id="productCount">—</strong><small>Database offline</small></div></article>
+    <article class="summary-card"><span class="summary-icon ready">✓</span><div><small>Status</small><strong>Siap Jual</strong><small>Database lokal</small></div></article>
+  </section>
+  <section class="shortcuts">
+    <div class="section-heading"><h2>Akses Cepat</h2><span>Fitur utama</span></div>
+    <div class="shortcut-grid">
+      <button data-page="price"><i>⌕</i><b>Harga</b></button>
+      <button data-page="transaction"><i>🛒</i><b>Transaksi</b></button>
+      <button data-page="out"><i>▣</i><b>Barang Keluar</b></button>
+      <button data-page="report"><i>▥</i><b>Laporan</b></button>
+    </div>
+  </section>
+  <section class="stock-card"><div><small>PERHATIAN STOK</small><h2 id="stockSummary">Memeriksa stok menipis…</h2><p>Data diperbarui dari database lokal.</p></div><button data-page="out" class="text-button">Kelola →</button></section>
+</main>
+<section id="featureView" class="feature-view" hidden>
+  <div class="feature-heading"><button id="backHome" class="back-button">← Beranda</button><strong id="featureTitle">Fitur</strong></div>
+  <iframe id="legacyApp" title="Modul operasional Naufal Farma" src="../index.html"></iframe>
+</section>
+<nav class="dock" aria-label="Navigasi utama">
+  <button class="active" data-page="home" aria-current="page"><i>⌂</i><b>Beranda</b></button>
+  <button data-page="price"><i>⌕</i><b>Harga</b></button>
+  <button data-page="transaction"><i>🛒</i><b>Transaksi</b></button>
+  <button data-page="out"><i>▣</i><b>Barang Keluar</b></button>
+  <button data-page="report"><i>▥</i><b>Laporan</b></button>
+</nav>
+<script type="module" src="app.js"></script>
+</body>
+</html>
