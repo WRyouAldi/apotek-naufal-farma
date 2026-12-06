@@ -24,6 +24,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node.js for Ionic asset bundling
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Bundle Ionic Core locally for offline Android WebView
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ionic-core" --no-save --no-audit --no-fund @ionic/core@9.0.15
+          mkdir -p app/src/main/assets/ionic
+          cp -R "$RUNNER_TEMP/ionic-core/node_modules/@ionic/core/dist/ionic/." app/src/main/assets/ionic/
+          mkdir -p app/src/main/assets/ionic/css
+          cp -R "$RUNNER_TEMP/ionic-core/node_modules/@ionic/core/css/." app/src/main/assets/ionic/css/
+          test -s app/src/main/assets/ionic/ionic.esm.js
+          test -s app/src/main/assets/ionic/css/ionic.bundle.css
+          echo "Ionic Core 9.0.15 bundled into APK assets"
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -87,8 +103,8 @@ jobs:
           from pathlib import Path
           html = Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
           required = [
-              'Explore Dashboard', 'nfDashboardActions', 'aria-controls',
-              'nfPrice', 'nfTransaction', 'nfOut', 'nfReport', 'nfItems', 'nfSync',
+              'Explore Dashboard', 'nfInsights', 'aria-controls', 'ionicCoreRuntime', 'ionicCoreStyles',
+              'nfPrice', 'nfTransaction', 'nfOut', 'nfReport', 'nfItems', 'nfSync', 'ion-tab-bar', 'ion-tab-button',
               'csvImportV2', 'githubCloudSync'
           ]
           missing = [item for item in required if item not in html]
@@ -124,7 +140,7 @@ jobs:
               raise SystemExit('Navigation regression: missing ' + ', '.join(missing_nav))
           style_required = [
               'html[data-theme="dark"]', '.nf-drawer-heading', '.nf-hero-drawer button.active',
-              '.nf-glass-nav button[aria-current="page"]',
+              '.nf-glass-nav ion-tab-button[aria-current="page"]',
               'white-space:normal;text-align:center', 'height:72px',
               'calc(116px + env(safe-area-inset-bottom))'
           ]
@@ -149,7 +165,19 @@ jobs:
           missing_premium = [item for item in premium_required if item not in premium_js]
           if missing_premium:
               raise SystemExit('Premium dashboard regression: missing ' + ', '.join(missing_premium))
+          ionic_js = Path('app/src/main/assets/ionic/ionic.esm.js')
+          ionic_css = Path('app/src/main/assets/ionic/css/ionic.bundle.css')
+          if not ionic_js.is_file() or ionic_js.stat().st_size < 10000:
+              raise SystemExit('Offline Ionic Core JavaScript bundle missing or incomplete')
+          if not ionic_css.is_file() or ionic_css.stat().st_size < 10000:
+              raise SystemExit('Offline Ionic Core stylesheet missing or incomplete')
+          if 'ionic/ionic.esm.js' not in html or 'ionic/css/ionic.bundle.css' not in html:
+              raise SystemExit('Ionic local assets are not linked by the WebView document')
+          if 'maximum-scale=1' in html:
+              raise SystemExit('Viewport must preserve user zoom accessibility')
           native_source = Path('app/src/main/java/com/naufalfarma/apotek/MainActivity.kt').read_text(encoding='utf-8')
+          if 'WebViewAssetLoader' not in native_source or 'https://appassets.androidplatform.net/assets/index.html' not in native_source:
+              raise SystemExit('Secure local WebViewAssetLoader integration missing')
           if "fun listLowStock(limit: Int, fallbackMinimum: Double)" not in native_source:
               raise SystemExit('Native low-stock read API missing')
           if "fun dashboardSummary(fallbackMinimum: Double): String" not in native_source:
