@@ -42,10 +42,10 @@
       <button class="nf-hero-menu" type="button" aria-label="Buka menu lainnya" aria-controls="nfMoreDrawer" aria-expanded="false">☰</button>
     </div>
     <div class="nf-hero-copy">
-      <div class="nf-hero-status"><span>⌁</span><span>Offline System</span><i></i></div>
+      <ion-chip class="nf-hero-status" color="success"><span>⌁</span><span>Offline System</span><i></i></ion-chip>
       <h1>Your Pharmacy,<em> Simplified.</em></h1>
       <p>Kelola apotek dengan<br>lebih mudah.</p>
-      <button class="nf-hero-cta" type="button"><span class="nf-cta-grid">▦</span><b>Explore Dashboard</b><span class="nf-cta-arrow">→</span></button>
+      <ion-button class="nf-hero-cta" type="button" expand="block" shape="round"><span class="nf-cta-grid">▦</span><b>Explore Dashboard</b><span class="nf-cta-arrow">→</span></ion-button>
     </div>
     <img class="nf-hero-image" src="pharmacy-hero.svg" alt="Ilustrasi interior apotek Naufal Farma dengan rak obat dan botol farmasi" loading="eager" decoding="sync">
     <div class="nf-hero-bottom">
@@ -115,15 +115,21 @@
 
   // Rebuild the existing navigation instead of creating a second navigation bar.
   if(nodes.bottom){
-    nodes.bottom.setAttribute('aria-label','Navigasi utama');
-    nodes.bottom.innerHTML=
-      '<button type="button" data-page="home" aria-label="Beranda"><span aria-hidden="true">⌂</span><b>Beranda</b></button>'+
-      '<button type="button" data-page="price" aria-label="Cari harga"><span aria-hidden="true">⌕</span><b>Harga</b></button>'+
-      '<button type="button" data-page="transaction" aria-label="Transaksi"><span aria-hidden="true">▣</span><b>Transaksi</b></button>'+
-      '<button type="button" data-page="out" aria-label="Stok keluar"><span aria-hidden="true">↗</span><b>Stok</b></button>'+
-      '<button type="button" data-page="report" aria-label="Laporan"><span aria-hidden="true">▥</span><b>Laporan</b></button>';
-    nodes.bottom.classList.add('nf-glass-nav');
-    nodes.bottom.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>window.nfGo(b.dataset.page)));
+    const tabBar=document.createElement('ion-tab-bar');
+    tabBar.id='bottomNavV15';
+    tabBar.className='bottom-nav nf-glass-nav';
+    tabBar.setAttribute('mode','md');
+    tabBar.setAttribute('slot','bottom');
+    tabBar.setAttribute('aria-label','Navigasi utama');
+    tabBar.innerHTML=
+      '<ion-tab-button tab="home" data-page="home" aria-label="Beranda"><span slot="top" class="nf-tab-icon" aria-hidden="true">⌂</span><ion-label>Beranda</ion-label></ion-tab-button>'+
+      '<ion-tab-button tab="price" data-page="price" aria-label="Cari harga"><span slot="top" class="nf-tab-icon" aria-hidden="true">⌕</span><ion-label>Harga</ion-label></ion-tab-button>'+
+      '<ion-tab-button tab="transaction" data-page="transaction" aria-label="Transaksi"><span slot="top" class="nf-tab-icon" aria-hidden="true">▣</span><ion-label>Transaksi</ion-label></ion-tab-button>'+
+      '<ion-tab-button tab="out" data-page="out" aria-label="Stok keluar"><span slot="top" class="nf-tab-icon" aria-hidden="true">↗</span><ion-label>Stok</ion-label></ion-tab-button>'+
+      '<ion-tab-button tab="report" data-page="report" aria-label="Laporan"><span slot="top" class="nf-tab-icon" aria-hidden="true">▥</span><ion-label>Laporan</ion-label></ion-tab-button>';
+    nodes.bottom.replaceWith(tabBar);
+    nodes.bottom=tabBar;
+    nodes.bottom.querySelectorAll('ion-tab-button').forEach(b=>b.addEventListener('click',()=>window.nfGo(b.dataset.page)));
   }
 
   wrap.innerHTML='';
@@ -149,9 +155,11 @@
     });
     document.body.classList.toggle('nf-home-active',page==='home');
     closeDrawer();
-    if(nodes.bottom)nodes.bottom.querySelectorAll('button').forEach(b=>{
+    if(nodes.bottom)nodes.bottom.querySelectorAll('ion-tab-button').forEach(b=>{
       const active=b.dataset.page===page;
       b.classList.toggle('active',active);
+      b.setAttribute('aria-selected',String(active));
+      b.classList.toggle('tab-selected',active);
       if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     });
     drawer.querySelectorAll('[data-hero-page]').forEach(b=>{
@@ -184,7 +192,7 @@
   window.focusSync=function(){window.nfGo('sync')};
 
   // Remove legacy bottom navigation and menu hooks that could scroll instead of navigating.
-  document.querySelectorAll('#bottomNavV15 button').forEach(b=>{
+  document.querySelectorAll('#bottomNavV15 ion-tab-button').forEach(b=>{
     b.onclick=null;
   });
 
