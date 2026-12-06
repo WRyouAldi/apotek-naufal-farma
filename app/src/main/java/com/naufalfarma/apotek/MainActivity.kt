@@ -23,6 +23,7 @@ import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebViewAssetLoader
 import android.webkit.WebChromeClient
 import android.net.Uri
 import android.content.Intent
@@ -79,11 +80,24 @@ class MainActivity : Activity() {
         android.os.Handler(mainLooper).postDelayed({
             setContentView(R.layout.activity_main)
             webView = findViewById(R.id.webView)
+            // Serve bundled WebView assets from a secure local origin. This keeps Ionic ES modules
+            // and their lazy-loaded chunks fully offline without relying on file:// module access.
+            val assetLoader = WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+                .build()
             webView.settings.javaScriptEnabled = true
             webView.settings.domStorageEnabled = true
             webView.settings.allowFileAccess = true
             webView.settings.allowContentAccess = true
             webView.webViewClient = object : WebViewClient() {
+                override fun shouldInterceptRequest(
+                    view: WebView,
+                    request: android.webkit.WebResourceRequest
+                ): android.webkit.WebResourceResponse? {
+                    return assetLoader.shouldInterceptRequest(request.url)
+                        ?: super.shouldInterceptRequest(view, request)
+                }
+
                 override fun onPageFinished(view: WebView, url: String) {
                     super.onPageFinished(view, url)
                     view.evaluateJavascript(PERSISTENT_DB_JS, null)
@@ -114,7 +128,7 @@ class MainActivity : Activity() {
                 }
             }
             webView.addJavascriptInterface(AppBridge(), "Android")
-            webView.loadUrl("file:///android_asset/index.html")
+            webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
         }, 820)
     }
 
