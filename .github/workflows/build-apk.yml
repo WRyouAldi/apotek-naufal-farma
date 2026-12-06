@@ -227,32 +227,54 @@ jobs:
           print(f'Database seed OK: {len(rows)} products; Harga Beli: {costs}')
           PY
 
-      - name: Configure persistent APK signing
-        if: ${{ env.APK_SIGNING_KEYSTORE_BASE64 != '' }}
+      - name: Require V17-compatible persistent signing
+        shell: bash
         run: |
+          set -euo pipefail
+          for name in APK_SIGNING_KEYSTORE_BASE64 APK_SIGNING_STORE_PASSWORD APK_SIGNING_KEY_ALIAS APK_SIGNING_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing required repository Actions secret: $name"
+              exit 1
+            fi
+          done
           echo "$APK_SIGNING_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/apotek-naufal-release.keystore"
           test -s "$RUNNER_TEMP/apotek-naufal-release.keystore"
+          keytool -list -v -keystore "$RUNNER_TEMP/apotek-naufal-release.keystore" \
+            -alias "$APK_SIGNING_KEY_ALIAS" -storepass:env APK_SIGNING_STORE_PASSWORD > "$RUNNER_TEMP/v17-cert.txt"
+          ACTUAL_SHA1="$(awk -F': ' '/SHA1:/{print toupper($2); exit}' "$RUNNER_TEMP/v17-cert.txt" | tr -d ':')"
+          EXPECTED_SHA1="1B58DEBFE165EA72723355CB0BAAE90BC7701EA2"
+          if [ "$ACTUAL_SHA1" != "$EXPECTED_SHA1" ]; then
+            echo "::error::Keystore certificate does not match the V17 installation signing certificate."
+            echo "Expected SHA-1: $EXPECTED_SHA1"
+            echo "Received SHA-1: ${ACTUAL_SHA1:-unavailable}"
+            exit 1
+          fi
+          echo "V17 signing certificate matched."
 
-      - name: Build APK
+      - name: Build signed V18 candidate APK
         env:
-          SIGNING_STORE_FILE: ${{ env.APK_SIGNING_KEYSTORE_BASE64 != '' && format('{0}/apotek-naufal-release.keystore', runner.temp) || '' }}
+          SIGNING_STORE_FILE: ${{ runner.temp }}/apotek-naufal-release.keystore
           SIGNING_STORE_PASSWORD: ${{ env.APK_SIGNING_STORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ env.APK_SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ env.APK_SIGNING_KEY_PASSWORD }}
+        shell: bash
         run: |
-          if [ -n "$SIGNING_STORE_FILE" ]; then
-            echo "Building signed release APK"
-            gradle :app:assembleRelease --no-daemon
-            cp app/build/outputs/apk/release/app-release.apk "app/build/outputs/apk/release/Apotek-Naufal-Farma-V18-Gate-Build-${GITHUB_RUN_NUMBER}.apk"
-            echo "APK_VARIANT=release" >> "$GITHUB_ENV"
-            echo "APK_PATH=app/build/outputs/apk/release/Apotek-Naufal-Farma-V18-Gate-Build-${GITHUB_RUN_NUMBER}.apk" >> "$GITHUB_ENV"
-          else
-            echo "Persistent signing key not configured; building debug APK"
-            gradle :app:assembleDebug --no-daemon
-            cp app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/Apotek-Naufal-Farma-V17-Build-${GITHUB_RUN_NUMBER}.apk"
-            echo "APK_VARIANT=debug" >> "$GITHUB_ENV"
-            echo "APK_PATH=app/build/outputs/apk/debug/Apotek-Naufal-Farma-V18-Gate-Build-${GITHUB_RUN_NUMBER}.apk" >> "$GITHUB_ENV"
+          set -euo pipefail
+          gradle :app:assembleRelease --no-daemon
+          APK="app/build/outputs/apk/release/Apotek-Naufal-Farma-V18-Gate-Build-${GITHUB_RUN_NUMBER}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$APK"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/apk-certificate.txt"
+          ACTUAL_SHA1="$(awk -F': ' '/Signer #1 certificate SHA-1 digest:/{print toupper($2); exit}' "$RUNNER_TEMP/apk-certificate.txt" | tr -d ':')"
+          EXPECTED_SHA1="1B58DEBFE165EA72723355CB0BAAE90BC7701EA2"
+          if [ "$ACTUAL_SHA1" != "$EXPECTED_SHA1" ]; then
+            echo "::error::Built APK signer does not match V17. Artifact will not be uploaded."
+            exit 1
           fi
+          echo "APK_VARIANT=release" >> "$GITHUB_ENV"
+          echo "APK_PATH=$APK" >> "$GITHUB_ENV"
+          echo "Signed V18 update candidate verified against V17 certificate."
 
       - name: Show app version
         run: |
